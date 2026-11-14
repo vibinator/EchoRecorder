@@ -1,0 +1,104 @@
+kind,hex,what is missing
+stat record offset,-,"CombatBestEliminationStreak: tracked by the game, offset not read yet"
+stat record offset,-,"CombatHealing: tracked by the game, offset not read yet"
+stat record offset,-,"CombatHealingReceived: tracked by the game, offset not read yet"
+stat record offset,-,"CombatTeammateHealing: tracked by the game, offset not read yet"
+stat record offset,-,"CombatStuns: tracked by the game, offset not read yet"
+stat record offset,-,"CombatStunsReceived: tracked by the game, offset not read yet"
+stat record offset,-,"CombatScans: tracked by the game, offset not read yet"
+stat record offset,-,"CombatScansReceived: tracked by the game, offset not read yet"
+stat record offset,-,"CombatSuicides: tracked by the game, offset not read yet"
+stat record offset,-,"CombatSelfDamage: tracked by the game, offset not read yet"
+stat record offset,-,"CombatSoloKills: tracked by the game, offset not read yet"
+stat record offset,-,"CombatHeadshotKills: tracked by the game, offset not read yet"
+message payload layout,0x014c925361833bf6,(unnamed): field layout not decoded (sizes 0)
+message payload layout,0x03e01d2bd46a86c0,(unnamed): field layout not decoded (sizes 33)
+message payload layout,0x06877b856e8d785f,(unnamed): field layout not decoded (sizes 7066)
+message payload layout,0x0fed6de7c416da1f,(unnamed): field layout not decoded (sizes 1)
+message payload layout,0x1175ae5766f221aa,(unnamed): field layout not decoded (sizes 0)
+message payload layout,0x13f6ad878f60cb05,R15NetBitFieldResponse: field layout not decoded (sizes 968)
+message payload layout,0x174ea9b31846fe3a,(unnamed): field layout not decoded (sizes 4)
+message payload layout,0x17d4cde80c164a9a,R15NetPayloadUpdateMiscStateReliable: field layout not decoded (sizes 8)
+message payload layout,0x187008fe3940a327,R15NetNewUnlocks: field layout not decoded (sizes 1841)
+message payload layout,0x1e7cda39027bb6cc,R15ForcePushPlayer: field layout not decoded (sizes 16)
+message payload layout,0x2050928ad5a3b7d4,R15NetSensorPing: field layout not decoded (sizes 16)
+message payload layout,0x2068c0f03b4b8f25,(unnamed): field layout not decoded (sizes 289;385;433;465;497;529)
+message payload layout,0x2b5e8480b5fbd1e3,R15NetPayloadTrackpointReachedReliable: field layout not decoded (sizes 4)
+message payload layout,0x2cd38a848b5b9c73,(unnamed): field layout not decoded (sizes 1589;1632;2048;2477;2792;2964)
+message payload layout,0x2dd64ecd5b5f421c,(unnamed): field layout not decoded (sizes 1)
+message payload layout,0x2ded551babc46dbf,R15NetReplicatedDeltaUnreliableVars: field layout not decoded (sizes 46;62;78;126;142;4894)
+message payload layout,0x3125c641e7b157bd,R15NetCaptureVolumeReset: field layout not decoded (sizes 16)
+message payload layout,0x39156563932117d6,(unnamed): field layout not decoded (sizes 16)
+message payload layout,0x39a7e87c23af7ac6,R15NetCooldownActive: field layout not decoded (sizes 16)
+message payload layout,0x3ef8a408b935f46b,R15NetPayloadPosStateUpdateReliable: field layout not decoded (sizes 4)
+message payload layout,0x40b2dd75fc72e38f,R15NetHealBubbleParamUpdate: field layout not decoded (sizes 56)
+message payload layout,0x4f513db80cc3e10a,(unnamed): field layout not decoded (sizes 0)
+message payload layout,0x5069b99c8b15cbd8,(unnamed): field layout not decoded (sizes 16)
+message payload layout,0x5186cb60ac8ef1a2,R15NetGameSetMagazineState: field layout not decoded (sizes 24)
+message payload layout,0x56e20c9ef59659ef,R15NetGameDepositMagazine: field layout not decoded (sizes 16)
+message payload layout,0x599b9fd3de2fa94f,R15NetUserVoipEvent: field layout not decoded (sizes 31;32;33;66;72;79)
+message payload layout,0x59e4c5ea6e01083b,(unnamed): field layout not decoded (sizes 8;16)
+message payload layout,0x5ab932231c71660a,(unnamed): field layout not decoded (sizes 8)
+message payload layout,0x65b2feba429e1b02,(unnamed): field layout not decoded (sizes 1)
+message payload layout,0x66fac59368547aee,R15NetPayloadUpdatedAutodriveReliable: field layout not decoded (sizes 8)
+message payload layout,0x6d9a367ee21a5642,R15NetTouchStateEvent: field layout not decoded (sizes 16)
+message payload layout,0x6e54d0d298bffb17,R15NetComponentEvent: field layout not decoded (sizes 24)
+message payload layout,0x71c59625b07711b9,R15NetPlayerEquipmentUpdate: field layout not decoded (sizes 56)
+message payload layout,0x795fa17c1eb9ec3a,R15NetCooldownRefund: field layout not decoded (sizes 16)
+message payload layout,0x7ba444f7d419b1a2,R15NetReliableTeamStatUpdate: field layout not decoded (sizes 162)
+message payload layout,0x7c63c5877b0eee97,R15NetPlayEmote: field layout not decoded (sizes 16)
+message payload layout,0x7da3136ff17537ed,R15NetExplosionNothingHit: field layout not decoded (sizes 24)
+message payload layout,0x80af66bf1e67b474,R15NetLoadoutNumberNotification: field layout not decoded (sizes 12)
+message payload layout,0x87e6b4fa40a91118,R15NetDamageableShieldRepaired: field layout not decoded (sizes 16)
+message payload layout,0x8f05b6735e916658,(unnamed): field layout not decoded (sizes 16;24;32;80)
+message payload layout,0x8f62adba23f15fe0,R15NetPhysicsSimStateEvent: field layout not decoded (sizes 64;96)
+message payload layout,0x8f8af081af21cbe7,R15NetIdsResponse: field layout not decoded (sizes 88;278;1538;1738;2298;3528)
+message payload layout,0x94ff8d9ddf80936d,R15NetGameDestroyMagazine: field layout not decoded (sizes 8)
+message payload layout,0x97bbbd245d467354,R15NetDamageableHealthBroadcast: field layout not decoded (sizes 120;176;232;288;344;400)
+message payload layout,0x9cd4195be16305e5,R15NetGameSpawnMagazine: field layout not decoded (sizes 40)
+message payload layout,0x9fd63bf21c96ef8e,R15NetCaptureVolumeUpdate: field layout not decoded (sizes 40)
+message payload layout,0xa52712ec66b2db48,R15NetCurrentLoadoutResponse: field layout not decoded (sizes 388;452)
+message payload layout,0xb043bde1197c11f1,R15NetSetBits: field layout not decoded (sizes 8)
+message payload layout,0xb23e3c1167ec7a79,(unnamed): field layout not decoded (sizes 33)
+message payload layout,0xb3e2b4258ff860e4,(unnamed): field layout not decoded (sizes 101)
+message payload layout,0xc472a1be2ea5776e,R15NetGameActivateHealBubbleMsg: field layout not decoded (sizes 24)
+message payload layout,0xc4ad1c91b858ef08,R15NetAbilityCooldown: field layout not decoded (sizes 8)
+message payload layout,0xc57ec38913be8582,R15NetServerFrameMsg: field layout not decoded (sizes 16)
+message payload layout,0xc66ca34bb55fdc28,R15NetCurrentLoadoutRequest: field layout not decoded (sizes 4)
+message payload layout,0xc6bb60e8d9e9a3d3,R15NetPlayerStateMsg: field layout not decoded (sizes 64)
+message payload layout,0xc9bf5b1dbb888def,R15NetExplosionPlayerDamage: field layout not decoded (sizes 48)
+message payload layout,0xd2b758303e284785,R15NetDamageablePlayerRespawn: field layout not decoded (sizes 16)
+message payload layout,0xe24e16d850752b9a,(unnamed): field layout not decoded (sizes 0;1)
+message payload layout,0xe669be764c8a1db6,R15NetDamageableDealDamage: field layout not decoded (sizes 24)
+message payload layout,0xe82df95823db043b,R15NetPooledActorCreate: field layout not decoded (sizes 96)
+message payload layout,0xe9a4b52cba8b27e7,R15NetBalanceSettingsMassUpdate: field layout not decoded (sizes 3971;4044;4181;4188;4222)
+message payload layout,0xeb6218834b3fa648,(unnamed): field layout not decoded (sizes 320;328;357;365;400;408)
+message payload layout,0xf28582c141e30960,R15NetTopAwardsMsg: field layout not decoded (sizes 289)
+message payload layout,0xf477a3ea01bf0489,R15NetPooledActorDestroy: field layout not decoded (sizes 16)
+message payload layout,0xf85fd7296f268b1b,R15NetUserPingEstMsg: field layout not decoded (sizes 24)
+message payload layout,0xfa563ae00ebff2ba,R15NetServerInfo: field layout not decoded (sizes 96)
+message payload layout,0xfc250b496eddbfa7,(unnamed): field layout not decoded (sizes 1)
+message name,0x014c925361833bf6,"seen 144x, no name known (sizes 0)"
+message name,0x03e01d2bd46a86c0,"seen 2997x, no name known (sizes 33)"
+message name,0x06877b856e8d785f,"seen 10x, no name known (sizes 7066)"
+message name,0x0fed6de7c416da1f,"seen 15x, no name known (sizes 1)"
+message name,0x1175ae5766f221aa,"seen 11x, no name known (sizes 0)"
+message name,0x174ea9b31846fe3a,"seen 10x, no name known (sizes 4)"
+message name,0x2068c0f03b4b8f25,"seen 75x, no name known (sizes 289;385;433;465;497;529)"
+message name,0x2cd38a848b5b9c73,"seen 10x, no name known (sizes 1589;1632;2048;2477;2792;2964)"
+message name,0x2dd64ecd5b5f421c,"seen 10x, no name known (sizes 1)"
+message name,0x39156563932117d6,"seen 19x, no name known (sizes 16)"
+message name,0x4f513db80cc3e10a,"seen 11x, no name known (sizes 0)"
+message name,0x5069b99c8b15cbd8,"seen 11x, no name known (sizes 16)"
+message name,0x59e4c5ea6e01083b,"seen 23x, no name known (sizes 8;16)"
+message name,0x5ab932231c71660a,"seen 5x, no name known (sizes 8)"
+message name,0x65b2feba429e1b02,"seen 10x, no name known (sizes 1)"
+message name,0x8f05b6735e916658,"seen 76x, no name known (sizes 16;24;32;80)"
+message name,0xb23e3c1167ec7a79,"seen 10x, no name known (sizes 33)"
+message name,0xb3e2b4258ff860e4,"seen 10x, no name known (sizes 101)"
+message name,0xe24e16d850752b9a,"seen 9x, no name known (sizes 0;1)"
+message name,0xeb6218834b3fa648,"seen 482x, no name known (sizes 320;328;357;365;400;408)"
+message name,0xfc250b496eddbfa7,"seen 5x, no name known (sizes 1)"
+field,-,damage_taken / damage_taken_raw read 0 for every player (spectator games)
+field,-,tacmod / ordnance activation: which message and payload field carries the tacmod or ordnance id
+field,-,stun events: R15NetPunchableStunNode is a script node; the network message for a stun is not identified

@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ecranked.match.v1",
+  "title": "ECRanked match report (matches/<SessionID>.json)",
+  "description": "One finished Echo Combat match: every non-spectator player with totals keyed by userid. Written by match_report.py after the replay is saved. Read FORMATS.md before parsing: 64-bit ids are TEXT, times are local wall-clock, and playerid is only meaningful inside this one match.",
+  "type": "object",
+  "required": [
+    "format",
+    "schema_version",
+    "session_id",
+    "map",
+    "started",
+    "ended",
+    "duration_s",
+    "frames",
+    "replay",
+    "events_file",
+    "spectators_excluded",
+    "players",
+    "teams",
+    "events_complete"
+  ],
+  "properties": {
+    "format": {
+      "const": "ecranked.match"
+    },
+    "schema_version": {
+      "const": 1,
+      "description": "Increases when a field is removed or changes meaning. Adding new fields does not change it, so ignore unknown fields."
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$",
+      "description": "The match id (Echo VR session id). Same value as the file name, the replay name, the events file name and the combat_stats folder name."
+    },
+    "map": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Level name from /session map_name, e.g. mpl_combat_gauss."
+    },
+    "started": {
+      "type": "string",
+      "description": "Local time of the first replay frame, ISO 8601 WITHOUT time zone (the clock of the PC that recorded it), e.g. 2026-11-04T17:41:47."
+    },
+    "ended": {
+      "type": "string",
+      "description": "Local time of the last replay frame, same format as started."
+    },
+    "duration_s": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Seconds between started and ended."
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of /session frames in the replay (about 30 per second)."
+    },
+    "replay": {
+      "type": "string",
+      "description": "Absolute Windows path of the .echoreplay file on the recording PC."
+    },
+    "events_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Absolute path of events/<SessionID>.json, or null when this match has no event log. When null, every player's events field is null too."
+    },
+    "spectators_excluded": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many distinct spectator accounts were left out. They are only counted, never listed."
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/player"
+      },
+      "description": "One entry per userid. Sorted by team, then kills (high to low), then name."
+    },
+    "teams": {
+      "type": "object",
+      "required": [
+        "blue",
+        "orange"
+      ],
+      "properties": {
+        "blue": {
+          "$ref": "#/$defs/stats"
+        },
+        "orange": {
+          "$ref": "#/$defs/stats"
+        }
+      },
+      "description": "Sum of the stats of that team's players. Not game-authoritative: computed here."
+    },
+    "events_complete": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Copy of coverage.complete from the events file. false = the event counters of every player (shots, kills_by_weapon ...) are too low because the log ends early. null = no events file. The stats block is NOT affected."
+    },
+    "outcome": {
+      "type": "object",
+      "description": "Added 2026-11-09 (reports written before lack it). The match result as the replay shows it. Round-based maps (dyson, combustion) have round scores and a winner; payload maps (gauss, fission) only show the payload's progress per push, and winner is null there.",
+      "properties": {
+        "blue_rounds": { "type": ["integer", "null"], "description": "Final blue_round_score from /session (0 on payload maps)." },
+        "orange_rounds": { "type": ["integer", "null"] },
+        "blue_points": { "type": ["number", "null"], "description": "Final blue_points (round progress, 100 = the round was won); null on payload maps." },
+        "orange_points": { "type": ["number", "null"] },
+        "winner": { "enum": ["blue", "orange", null], "description": "Only set when one team has more rounds and at least 2. null = not decided or not derivable (payload maps)." },
+        "winner_source": { "enum": ["round_score", null] },
+        "round_changes": {
+          "type": "array",
+          "items": { "type": "object", "properties": { "time": { "type": "string" }, "blue_rounds": { "type": "integer" }, "orange_rounds": { "type": "integer" } } },
+          "description": "Every time the round score changed (local time, no zone): the round boundaries."
+        },
+        "payload_pushes": {
+          "type": ["array", "null"],
+          "items": { "type": "object", "properties": { "from": { "type": "string" }, "to": { "type": "string" }, "seconds": { "type": "integer" }, "max_checkpoint": { "type": "integer" }, "max_distance": { "type": "number" } } },
+          "description": "Payload maps: one entry per push (the payload's distance going back near 0 starts a new one). null on round-based maps."
+        },
+        "final_timers": { "type": ["object", "null"], "description": "The /session timers block of the last frame (game_timer, overtime_timer), when the map has one." }
+      }
+    },
+    "awards": {
+      "type": ["array", "null"],
+      "description": "Added 2026-11-09. The game's own end-of-match awards (from the R15NetTopAwardsMsg network message, see events file). One entry per award handed out; an award nobody earned is absent. null = the events file is older than this field (unknown), or there is no events file. Missing in reports written before 2026-11-09.",
+      "items": {
+        "type": "object",
+        "required": ["award", "stat", "value", "userid", "name", "player", "team"],
+        "properties": {
+          "award": { "type": "string", "description": "Award symbol: mvp, assassin (kills), cannoneer (damage), super_star (eliminations), hot_shot (best elimination streak), sniper (headshot kills), renegade (solo kills), specialist (assists), shock_trooper (stuns), medic (healing), tank (damage absorbed), guard (objective time), defender (objective eliminations), controller (objective damage), infiltrator (hill captures), immovable_object (hill defends). New ones can appear." },
+          "stat": { "type": "string", "description": "The game's stat the award is based on (score, CombatKills, CombatHealing ...)." },
+          "value": { "type": "integer", "description": "That stat's value for the winner, as the game sent it (integer; mvp uses the game's score)." },
+          "userid": { "type": ["string", "null"], "description": "Winner's account id as TEXT (from the replay frame at that moment); null if not found there." },
+          "name": { "type": "string", "description": "Winner's name as the game sent it." },
+          "player": { "type": "integer", "description": "Winner's playerid (slot) in this match." },
+          "team": { "enum": ["blue", "orange"] },
+          "time": { "type": "string", "description": "Local time (no zone) the awards were announced." }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "description": "Numeric stats. The keys below are always present; a future game version can add keys, so accept unknown numeric keys. Ints are counts, floats are rounded to 3 decimals.",
+      "required": [
+        "kills",
+        "assists",
+        "deaths",
+        "eliminations",
+        "damage",
+        "damage_taken",
+        "damage_taken_raw",
+        "objective_eliminations",
+        "objective_damage",
+        "objective_time",
+        "hill_captures",
+        "hill_defends"
+      ],
+      "properties": {
+        "kills": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Kills as the game counts them. Self-kills are NOT included (they count as deaths)."
+        },
+        "assists": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deaths": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Includes self-kills."
+        },
+        "eliminations": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Tracked by the game separately from kills; usually larger (kills + assists-style credit)."
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Damage dealt, game units."
+        },
+        "damage_taken": {
+          "type": "number",
+          "description": "ALWAYS 0 in spectator captures: the game does not provide it to spectators. Do not treat 0 as a real value."
+        },
+        "damage_taken_raw": {
+          "type": "number",
+          "description": "ALWAYS 0 in spectator captures, same reason."
+        },
+        "objective_eliminations": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Payload/objective modes."
+        },
+        "objective_damage": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Payload/objective modes."
+        },
+        "objective_time": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds, payload/objective modes."
+        },
+        "hill_captures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Point-capture modes only (0 on payload maps)."
+        },
+        "hill_defends": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Point-capture modes only (0 on payload maps)."
+        }
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "weaponCounts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "Weapon name -> count. Names are the game's lower-case symbol names (rifle, smg, scout_aoe ...). An unknown weapon appears as a hex string like 0x0f642a34f8d049ab."
+    },
+    "events": {
+      "type": "object",
+      "required": [
+        "shots",
+        "shots_by_weapon",
+        "kills_by_weapon",
+        "deaths_by_weapon",
+        "tacmod_activations",
+        "heal_bubbles",
+        "stuns_given",
+        "stuns_received",
+        "self_kills"
+      ],
+      "properties": {
+        "shots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shots_by_weapon": {
+          "$ref": "#/$defs/weaponCounts",
+          "description": "Uses the weapon the player was HOLDING in the replay frame nearest each shot; a shot at the instant of a weapon swap can be filed under the wrong weapon."
+        },
+        "kills_by_weapon": {
+          "$ref": "#/$defs/weaponCounts",
+          "description": "Kills of other players (self-kills excluded)."
+        },
+        "deaths_by_weapon": {
+          "$ref": "#/$defs/weaponCounts",
+          "description": "What killed this player, including their own detonator."
+        },
+        "tacmod_activations": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Times the tacmod was switched on."
+        },
+        "heal_bubbles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stuns_given": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stuns_received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "self_kills": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Killed by their own ordnance. Counted in the game's deaths, not in kills."
+        }
+      },
+      "additionalProperties": true
+    },
+    "player": {
+      "type": "object",
+      "required": [
+        "userid",
+        "name",
+        "names_used",
+        "playerids",
+        "team",
+        "present_from",
+        "present_to",
+        "present_seconds",
+        "loadouts",
+        "stats",
+        "events",
+        "segments"
+      ],
+      "properties": {
+        "userid": {
+          "type": "string",
+          "pattern": "^[0-9]+$",
+          "description": "Stable Echo account id as DECIMAL TEXT. It is a 64-bit number larger than JavaScript can hold exactly, so never convert it to a double: keep it as a string or a BigInt / int64."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name at the end of the match. Names can change and two players can share one: join on userid, not name."
+        },
+        "names_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Every name this userid used in the match, in order."
+        },
+        "playerids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Slot numbers held in THIS match (1-10). A slot is re-used when someone leaves, and one account can hold several slots. Meaningless outside this file."
+        },
+        "team": {
+          "enum": [
+            "blue",
+            "orange"
+          ],
+          "description": "The team the player spent most frames on."
+        },
+        "present_from": {
+          "type": "string",
+          "description": "Local time (no zone) of the first frame the player was seen."
+        },
+        "present_to": {
+          "type": "string",
+          "description": "Local time (no zone) of the last frame the player was seen."
+        },
+        "present_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "present_to minus present_from (includes any time they were away)."
+        },
+        "loadouts": {
+          "type": "object",
+          "required": [
+            "weapons",
+            "tacmods",
+            "ordnance"
+          ],
+          "properties": {
+            "weapons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Every weapon seen in hand, sorted. Not the primary weapon."
+            },
+            "tacmods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ordnance": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Sets of everything seen during the match (players can change loadout after dying)."
+        },
+        "stats": {
+          "$ref": "#/$defs/stats"
+        },
+        "derived": {
+          "type": "object",
+          "description": "Added 2026-11-09. Worked out from stats and present_seconds: kd = kills / max(deaths, 1); the per-minute rates are null when the player was present under 30 s.",
+          "properties": {
+            "kd": { "type": "number" },
+            "kills_per_min": { "type": ["number", "null"] },
+            "damage_per_min": { "type": ["number", "null"] }
+          }
+        },
+        "awards": {
+          "type": ["array", "null"],
+          "items": { "type": "string" },
+          "description": "Added 2026-11-09. Award symbols this player earned (mvp, medic, sniper ...; details in the top-level awards list). [] = none. null = unknown (events file older than this field or missing)."
+        },
+        "events": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/events"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null when the match has no event log (matches recorded before event logging, or with it off). null means unknown, NOT zero."
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "playerid",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "playerid": {
+                "type": "integer"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Continuous stretches in one slot. Stats above are the sum over segments."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Build output, downloaded tools and the running program (all rebuilt from app\)
+build/
+dist/
+rollback/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Logs and local session settings
+*.log
+.claude/

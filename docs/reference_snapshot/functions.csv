@@ -1,0 +1,17 @@
+name,rva,meaning,status,source
+Combat /session serializer,0x15c290,"void(request*, Json*) - hooked by combat_api to add stats",combat_api-docs,RE-EVIDENCE
+Arena /session serializer,0x155c80,range 0x155c80..0x157916,combat_api-docs,RE-EVIDENCE
+Shared session metadata,0x1b2ebb,range 0x1b2ebb..0x1b3767,combat_api-docs,RE-EVIDENCE
+/session listener + routes,0x1b869f,range 0x1b869f..0x1b91c6; routes /session /camera_transform /camera_mode /ui_visibility /nameplates_visibility /minimap_visibility /enemy_team_muted /team_muted /player_bones,combat_api-docs,RE-EVIDENCE
+Kill ticker PlayerKilled callback,0xd264c0,"void(kill_ticker*, const message*) - hooked by combat_api",combat_api-docs,RE-EVIDENCE; confirmed in our disassembly
+Kill ticker OnEnabledAfterComponents,0xd19ed0,registers 0xd264c0 for R15NetDamageablePlayerKilled,confirmed-disassembly,Ghidra
+Player name helper,0x1c98c0,"const char*(net*, uint16 entrant)",combat_api-docs,RE-EVIDENCE
+JSON int setter,0x5fd4f0,"void(Json*, path, int64)",combat_api-docs,RE-EVIDENCE
+JSON float setter,0x5fdb10,"void(Json*, path, float)",combat_api-docs,RE-EVIDENCE
+JSON string setter,0x5fdb30,"void(Json*, path, const char*)",combat_api-docs,RE-EVIDENCE
+Network message dispatcher,0xf80860,"void(registry, symbol, ?, peer, payload, size) - hooked by EchoEventLog; calls every handler of a message",confirmed-runtime,Ghidra + event log (469k messages)
+Message handler subscribe,0xf80ed0,"ushort(registry, symbol, priority, handler*, flag) - 192 callers",confirmed-disassembly,Ghidra
+name_hash(const char*),0x107f80,game's 64-bit name hash (recursive),confirmed-runtime,"reimplemented, 45/45 match"
+"hash mix(a, b)",0x107fd0,table lookups + shuffle,confirmed-runtime,"reimplemented, 45/45 match"
+hash shuffle,0x1080b0,8-way byte shuffle used by mix(),confirmed-disassembly,Ghidra
+Pack-and-send helper (unverified),0xf81110,stores a queued message in a pool (5 callers),unknown,"Ghidra, not analysed"

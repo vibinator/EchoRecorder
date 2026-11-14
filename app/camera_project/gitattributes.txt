@@ -1,0 +1,3 @@
+# The files are written with Unix line endings (export_camera_project.py in the recorder): keep them so on every
+# system, so that a new export never shows as a change of every line.
+* text=auto eol=lf

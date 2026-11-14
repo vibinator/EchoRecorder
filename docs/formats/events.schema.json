@@ -1,0 +1,486 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ecranked.events.v1",
+  "title": "ECRanked decoded game events (events/<SessionID>.json)",
+  "description": "Things that happen in a match which the replay does not contain: every shot fired, kills with exact times, tacmod use, heal bubbles and stuns. Decoded from the game's network messages. Written by decode_events.py. Read FORMATS.md before parsing: ids are TEXT, t is Unix seconds on the recording PC, playerid is per match.",
+  "type": "object",
+  "required": [
+    "format",
+    "schema_version",
+    "session",
+    "clock_offset_s",
+    "kills_matched",
+    "events",
+    "other_messages_seen",
+    "other_messages",
+    "coverage"
+  ],
+  "properties": {
+    "format": {
+      "const": "ecranked.events"
+    },
+    "schema_version": {
+      "const": 1,
+      "description": "Ignore unknown fields; this number only changes when a field is removed or changes meaning."
+    },
+    "session": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$",
+      "description": "Match id; same as the file name."
+    },
+    "clock_offset_s": {
+      "type": "number",
+      "description": "Internal: seconds added to the game's event clock to get Unix time. Large and meaningless to consumers."
+    },
+    "kills_matched": {
+      "type": "integer",
+      "description": "Legacy: how many (event, replay-kill) pairs agreed under the old kill-matching clock. NOT the number of kills. Always 0 in files that have clock_source."
+    },
+    "clock_source": {
+      "enum": ["dll", "launch_time"],
+      "description": "Where the event clock came from: the log's own clock line, or the time the recorder launched the game. Missing in older files, which used kill matching."
+    },
+    "clock_quality": {
+      "enum": ["exact", "approximate"],
+      "description": "exact: dll clock. approximate: launch time, good to about 2 s. This is separate from coverage.complete, which only measures how much of the match is covered."
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "description": "In the order the game sent them (normally ascending t)."
+    },
+    "awards": {
+      "type": "array",
+      "description": "Added 2026-11-09 (older files lack it). The game's end-of-match awards, decoded from R15NetTopAwardsMsg: one entry per award handed out, in the game's order (mvp first). Awards nobody earned are not listed.",
+      "items": {
+        "type": "object",
+        "required": ["t", "time", "award", "stat", "value", "player", "slot_generation", "team", "name", "userid"],
+        "properties": {
+          "t": { "type": "number", "description": "Unix seconds, local clock (see common.t)." },
+          "time": { "type": "string" },
+          "award": { "type": "string", "description": "mvp, assassin, cannoneer, super_star, hot_shot, sniper, renegade, specialist, shock_trooper, medic, tank, guard, defender, controller, infiltrator, immovable_object; or a 0x hex symbol when the name is unknown." },
+          "stat": { "type": "string", "description": "The stat the award is based on: score (mvp), CombatKills, CombatDamage, CombatEliminations, CombatBestEliminationStreak, CombatHeadshotKills, CombatSoloKills, CombatAssists, CombatStuns, CombatHealing, CombatDamageAbsorbed, CombatObjectiveTime, CombatObjectiveEliminations, CombatObjectiveDamage, CombatHillCaptures, CombatHillDefends." },
+          "value": { "type": "integer", "description": "The winner's value of that stat as the game sent it." },
+          "player": { "type": "integer", "description": "playerid (slot) of the winner." },
+          "slot_generation": { "type": "integer", "description": "How often that slot had been re-used (0 = first occupant), as in kill events." },
+          "team": { "enum": ["blue", "orange"] },
+          "name": { "type": "string", "description": "The winner's name as the game sent it (up to 31 characters)." },
+          "userid": { "$ref": "#/$defs/userid" }
+        }
+      }
+    },
+    "other_messages_seen": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Message types that are NOT decoded (yet) -> how many arrived. Informational."
+    },
+    "other_messages": {
+      "type": "object",
+      "description": "Samples of the undecoded message types so nothing new is lost: key = message name, or the hex symbol when the name is unknown.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "count",
+          "sizes",
+          "samples"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]{16}$",
+            "description": "64-bit message hash as 0x + 16 lower-case hex digits."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Distinct payload sizes in bytes (up to 8)."
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{2})*$"
+            },
+            "description": "First payload bytes (up to 128) of up to 3 messages, hex, little-endian fields."
+          }
+        }
+      }
+    },
+    "logs_used": {
+      "type": "integer",
+      "description": "How many raw game logs went into this file. A match has several when the game was relaunched mid-match."
+    },
+    "logs_unaligned": {
+      "type": "integer",
+      "description": "Legacy: raw logs left out by the old kill-matching clock. Always 0 in files that have clock_source: if any log's clock is not trusted, no file is written."
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "events_from",
+        "events_to",
+        "replay_from",
+        "replay_to",
+        "missing_seconds_at_end",
+        "complete"
+      ],
+      "description": "How much of the match the events cover. READ THIS before counting events: if complete is false, counts such as shots are too low.",
+      "properties": {
+        "events_from": {
+          "type": "string",
+          "description": "Local time (no zone) of the first event."
+        },
+        "events_to": {
+          "type": "string",
+          "description": "Local time of the last event."
+        },
+        "replay_from": {
+          "type": "string"
+        },
+        "replay_to": {
+          "type": "string",
+          "description": "Last frame of the replay."
+        },
+        "missing_seconds_at_end": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds between the last event and the end of the replay. Up to 90 is normal (post-match screens)."
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "true when missing_seconds_at_end <= 90. false means events are missing for the end of the match; the replay and the stats are unaffected."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "userid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]+$",
+      "description": "Account id as DECIMAL TEXT (64-bit; do not use a double). null when the player could not be found in the replay near that moment."
+    },
+    "common": {
+      "type": "object",
+      "required": [
+        "t",
+        "time",
+        "type"
+      ],
+      "properties": {
+        "t": {
+          "type": "number",
+          "description": "Unix time in seconds (with milliseconds) in the LOCAL clock of the recording PC, i.e. the same clock as the replay's frame timestamps. It is seconds since 1970 counted from local time, not UTC."
+        },
+        "time": {
+          "type": "string",
+          "description": "Same instant as t, ISO 8601 local time WITHOUT time zone, millisecond precision."
+        },
+        "type": {
+          "enum": [
+            "shot",
+            "kill",
+            "stun",
+            "ability_on",
+            "ability_off",
+            "heal_bubble"
+          ]
+        }
+      }
+    },
+    "event": {
+      "oneOf": [
+        {
+          "title": "shot",
+          "allOf": [
+            {
+              "$ref": "#/$defs/common"
+            }
+          ],
+          "required": [
+            "type",
+            "shooter",
+            "shooter_userid",
+            "shooter_name",
+            "weapon",
+            "muzzle",
+            "aim_point",
+            "weapon_value",
+            "shot_id"
+          ],
+          "properties": {
+            "type": {
+              "const": "shot"
+            },
+            "shooter": {
+              "type": "integer",
+              "description": "playerid (slot) of the shooter in this match."
+            },
+            "shooter_userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "shooter_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "weapon": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Weapon in the shooter's hand in the replay frame nearest this shot (not carried in the shot message itself)."
+            },
+            "muzzle": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x, y, z] world position of the muzzle. Same coordinate system as the replay's hand/head positions."
+            },
+            "aim_point": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x, y, z] end of the shot ray (probable meaning)."
+            },
+            "weapon_value": {
+              "type": "number",
+              "description": "A per-weapon number from the message (rifle 11, assault 9, smg 6, magnum 50, scout about 55-60, rocket 30, blaster 2). Meaning not confirmed (possibly damage per bullet). Do not rely on it."
+            },
+            "shot_id": {
+              "type": "string",
+              "pattern": "^[0-9]+$",
+              "description": "Unique 64-bit shot id as DECIMAL TEXT."
+            }
+          }
+        },
+        {
+          "title": "kill",
+          "allOf": [
+            {
+              "$ref": "#/$defs/common"
+            }
+          ],
+          "required": [
+            "type",
+            "killer",
+            "killer_userid",
+            "killer_name",
+            "killed",
+            "killed_userid",
+            "killed_name",
+            "killer_slot_generation",
+            "killed_slot_generation",
+            "weapon",
+            "weapon_hex"
+          ],
+          "properties": {
+            "type": {
+              "const": "kill"
+            },
+            "killer": {
+              "type": ["integer", "null"],
+              "description": "playerid (slot) of the killer. Equal to killed for a self-kill. null (since 2026-11-09) = nobody: the game sent slot 65535, e.g. killed by the map."
+            },
+            "killer_userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "killer_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "killed": {
+              "type": ["integer", "null"]
+            },
+            "killed_userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "killed_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "killer_slot_generation": {
+              "type": "integer",
+              "description": "How many times that slot had been re-used when this happened (0 = first occupant)."
+            },
+            "killed_slot_generation": {
+              "type": "integer"
+            },
+            "weapon": {
+              "type": "string",
+              "description": "Weapon / ordnance name from the symbol list (rifle, smg, det, rocket_aoe ...), lower case; or the hex string when the name is not known."
+            },
+            "weapon_hex": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]{16}$",
+              "description": "The raw 64-bit weapon symbol, always present."
+            }
+          }
+        },
+        {
+          "title": "stun",
+          "allOf": [
+            {
+              "$ref": "#/$defs/common"
+            }
+          ],
+          "required": [
+            "type",
+            "stunned",
+            "stunned_userid",
+            "stunned_name",
+            "stunner",
+            "stunner_userid",
+            "stunner_name",
+            "seconds",
+            "stunner_ordnance",
+            "stunner_weapon"
+          ],
+          "properties": {
+            "type": {
+              "const": "stun"
+            },
+            "stunned": {
+              "type": ["integer", "null"]
+            },
+            "stunned_userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "stunned_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stunner": {
+              "type": ["integer", "null"],
+              "description": "playerid (slot) of who caused the stun. null (since 2026-11-09) = not a player: the game sent slot 65535 (stunned by the map). Older files hold 65535 there."
+            },
+            "stunner_userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "stunner_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "seconds": {
+              "type": "number",
+              "description": "Stun duration (1.75 in every one seen)."
+            },
+            "stunner_ordnance": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The stunner's ordnance at that moment (from the replay)."
+            },
+            "stunner_weapon": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        {
+          "title": "tacmod on/off",
+          "allOf": [
+            {
+              "$ref": "#/$defs/common"
+            }
+          ],
+          "required": [
+            "type",
+            "player",
+            "userid",
+            "name",
+            "tacmod"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "ability_on",
+                "ability_off"
+              ]
+            },
+            "player": {
+              "type": "integer"
+            },
+            "userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tacmod": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The player's tacmod (heal, shield, sensor, wraith ...) from the replay frame at that time."
+            }
+          }
+        },
+        {
+          "title": "heal_bubble",
+          "allOf": [
+            {
+              "$ref": "#/$defs/common"
+            }
+          ],
+          "required": [
+            "type",
+            "player",
+            "userid",
+            "name"
+          ],
+          "properties": {
+            "type": {
+              "const": "heal_bubble"
+            },
+            "player": {
+              "type": "integer"
+            },
+            "userid": {
+              "$ref": "#/$defs/userid"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Name lists in this folder come from github.com/Dualgame/echo-symbols (data licence CC0-1.0).
+hash_lookup.json  : CSymbol64 hash -> name, 203,717 names (Lone Echo, Lone Echo II, Echo VR PC and Quest).
+wwise_lookup.json : Wwise 32-bit id -> sound name, 3,706 names.
+Most spellings are inferred and capitalisation is mostly unknown (the hash ignores case); the source repo marks how sure each name is.

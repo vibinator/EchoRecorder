@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ecranked.discoveries.v1",
+  "title": "New-item registry (discoveries/discoveries.json)",
+  "description": "Everything the recorder has ever seen, by category, so anything NEW can be flagged. A category maps a value to when it was first seen. 'baseline': true means it was already present when the registry was created (not a real discovery). New items are also appended to discoveries.log as tab-separated lines: time, match id, category, value, sample.",
+  "type": "object",
+  "required": ["_format"],
+  "properties": {
+    "_format": {"type": "object", "required": ["format", "schema_version"], "properties": {"format": {"const": "ecranked.discoveries"}, "schema_version": {"const": 1}}}
+  },
+  "additionalProperties": {
+    "type": "object",
+    "description": "Category: session_fields (a /session field path like teams[].players[].stats.kills), loadout (Weapon=rifle, TacMod=heal, Ordnance=det, Arm=Left), map, kill_weapon (name or 0x hex), message_type ('0x<symbol> <name or (unnamed)>').",
+    "additionalProperties": {
+      "type": "object",
+      "required": ["first_seen", "match", "count", "sample", "baseline"],
+      "properties": {
+        "first_seen": {"type": "string", "description": "Local time, ISO 8601 without zone."},
+        "match": {"type": "string", "description": "Match id where it first appeared; empty for items seeded from the raw logs."},
+        "count": {"type": "integer", "description": "Matches in which it was seen (approximate: counted once per scan)."},
+        "sample": {"type": "string", "description": "A short example value, for orientation only."},
+        "baseline": {"type": "boolean"}
+      }
+    }
+  }
+}

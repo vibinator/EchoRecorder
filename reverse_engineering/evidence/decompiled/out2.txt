@@ -1,0 +1,281 @@
+
+==================== 140f80ed0 ====================
+function FUN_140f80ed0 @ 140f80ed0 size 555
+callers (192):
+  14013c761 in FUN_14013c6c0@14013c6c0 [UNCONDITIONAL_CALL]
+  14013c871 in FUN_14013c7d0@14013c7d0 [UNCONDITIONAL_CALL]
+  140145681 in FUN_140145500@140145500 [UNCONDITIONAL_CALL]
+  140145706 in FUN_140145500@140145500 [UNCONDITIONAL_CALL]
+  140145785 in FUN_140145500@140145500 [UNCONDITIONAL_CALL]
+  1401478f1 in FUN_1401471e0@1401471e0 [UNCONDITIONAL_CALL]
+  1401479b5 in FUN_1401471e0@1401471e0 [UNCONDITIONAL_CALL]
+  140147a5f in FUN_1401471e0@1401471e0 [UNCONDITIONAL_CALL]
+  140147ae6 in FUN_1401471e0@1401471e0 [UNCONDITIONAL_CALL]
+  140147ee2 in FUN_140147ca0@140147ca0 [UNCONDITIONAL_CALL]
+  140147f4a in FUN_140147ca0@140147ca0 [UNCONDITIONAL_CALL]
+  1401581a0 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158409 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  1401584bb in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158573 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158625 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  1401586f3 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  1401587a3 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158853 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158903 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  1401589b3 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158a63 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158b13 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158bc3 in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158c6b in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158d0b in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158dab in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158e4b in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158eeb in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  140158f8b in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  14015902b in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  1401590cb in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  14015919b in FUN_140157fb0@140157fb0 [UNCONDITIONAL_CALL]
+  14019bb7c in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019bbd7 in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019bc34 in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019bc91 in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019bcee in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019bd4b in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019bdd9 in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  14019be36 in FUN_14019bae0@14019bae0 [UNCONDITIONAL_CALL]
+  ...
+calls: [FUN_1400ce8a0@1400ce8a0, FUN_1400d0650@1400d0650, FUN_140f6ece0@140f6ece0, FUN_140f7f3b0@140f7f3b0]
+
+ushort FUN_140f80ed0(longlong *param_1,longlong param_2,ushort param_3,undefined4 *param_4,
+                    int param_5)
+
+{
+  undefined8 uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined8 uVar7;
+  longlong lVar8;
+  uint *puVar9;
+  ushort uVar10;
+  uint uVar11;
+  ulonglong uVar12;
+  ushort uVar13;
+  ushort *puVar14;
+  undefined1 local_res8 [8];
+  longlong local_48;
+  undefined8 local_40;
+  undefined1 local_38 [16];
+  
+  uVar1 = *(undefined8 *)*param_1;
+  uVar7 = FUN_1400ce8a0();
+  local_40 = uVar7;
+  FUN_1400d0650(uVar1);
+  lVar2 = *param_1;
+  uVar11 = *(uint *)(*(longlong *)(lVar2 + 0x5e0) + 0x3ff8);
+  uVar13 = 0xffff;
+  if (uVar11 != 0xffffffff) {
+    do {
+      uVar12 = (ulonglong)uVar11 % (ulonglong)*(uint *)(lVar2 + 0x640);
+      lVar3 = *(longlong *)
+               (*(longlong *)(lVar2 + 0x5f8) +
+               ((ulonglong)uVar11 / (ulonglong)*(uint *)(lVar2 + 0x640)) * 8);
+      lVar8 = uVar12 * 0x20;
+      if (*(longlong *)(lVar3 + 0x10 + lVar8) == -2) {
+        puVar14 = (ushort *)(uVar12 * 0x20 + 0x18 + lVar3);
+        if ((puVar14 != (ushort *)0x0) && (uVar12 = (ulonglong)*puVar14, *puVar14 != 0xffff)) {
+          *puVar14 = *(ushort *)(*(longlong *)(lVar2 + 0x648) + uVar12 * 0x30);
+          goto LAB_140f80f83;
+        }
+        break;
+      }
+      uVar11 = *(uint *)(lVar3 + lVar8);
+    } while (uVar11 != 0xffffffff);
+  }
+  uVar12 = (ulonglong)*(ushort *)(lVar2 + 0x678);
+  if (*(ushort *)(lVar2 + 0x678) != 0xffff) {
+    FUN_140f7f3b0(lVar2 + 0x648);
+LAB_140f80f83:
+    uVar13 = (ushort)uVar12;
+    puVar14 = (ushort *)(uVar12 * 0x30 + *(longlong *)(*param_1 + 0x648));
+    *puVar14 = 0xffff;
+    lVar2 = *param_1;
+    uVar11 = *(uint *)(*(longlong *)(lVar2 + 0x5e0) + (ulonglong)((uint)param_2 & 0xfff) * 4);
+    if (uVar11 != 0xffffffff) {
+      do {
+        puVar9 = (uint *)(*(longlong *)
+                           (*(longlong *)(lVar2 + 0x5f8) +
+                           ((ulonglong)uVar11 / (ulonglong)*(uint *)(lVar2 + 0x640)) * 8) +
+                         ((ulonglong)uVar11 % (ulonglong)*(uint *)(lVar2 + 0x640)) * 0x20);
+        if (*(longlong *)(puVar9 + 4) == param_2) {
+          puVar9 = puVar9 + 6;
+          if (puVar9 != (uint *)0x0) {
+            uVar10 = (ushort)*puVar9;
+            if (param_5 == 0) {
+              if (uVar10 != 0xffff) {
+                do {
+                  puVar9 = (uint *)((ulonglong)uVar10 * 0x30 + *(longlong *)(lVar2 + 0x648));
+                  uVar10 = (ushort)*puVar9;
+                } while (uVar10 != 0xffff);
+              }
+            }
+            else {
+              *puVar14 = uVar10;
+            }
+            goto LAB_140f81013;
+          }
+          break;
+        }
+        uVar11 = *puVar9;
+      } while (uVar11 != 0xffffffff);
+    }
+    local_48 = param_2;
+    puVar9 = (uint *)FUN_140f6ece0(lVar2 + 0x5e0,&local_48,local_res8,local_38);
+LAB_140f81013:
+    *(ushort *)puVar9 = uVar13;
+    puVar14[1] = param_3;
+    puVar14[2] = 0;
+    *(longlong *)(puVar14 + 4) = param_2;
+    uVar4 = param_4[1];
+    uVar5 = param_4[2];
+    uVar6 = param_4[3];
+    *(undefined4 *)(puVar14 + 8) = *param_4;
+    *(undefined4 *)(puVar14 + 10) = uVar4;
+    *(undefined4 *)(puVar14 + 0xc) = uVar5;
+    *(undefined4 *)(puVar14 + 0xe) = uVar6;
+    uVar1 = *(undefined8 *)(param_4 + 6);
+    *(undefined8 *)(puVar14 + 0x10) = *(undefined8 *)(param_4 + 4);
+    *(undefined8 *)(puVar14 + 0x14) = uVar1;
+  }
+  FUN_1400d0650(uVar7);
+  return uVar13;
+}
+
+
+
+==================== 140107fd0 ====================
+function FUN_140107fd0 @ 140107fd0 size 219
+callers (561):
+  14009fd52 in FUN_14009fce0@14009fce0 [UNCONDITIONAL_CALL]
+  14009fde2 in FUN_14009fd70@14009fd70 [UNCONDITIONAL_CALL]
+  14009fe72 in FUN_14009fe00@14009fe00 [UNCONDITIONAL_CALL]
+  14009ff02 in FUN_14009fe90@14009fe90 [UNCONDITIONAL_CALL]
+  14009ff92 in FUN_14009ff20@14009ff20 [UNCONDITIONAL_CALL]
+  1400a0022 in FUN_14009ffb0@14009ffb0 [UNCONDITIONAL_CALL]
+  1400a00b2 in FUN_1400a0040@1400a0040 [UNCONDITIONAL_CALL]
+  1400a0142 in FUN_1400a00d0@1400a00d0 [UNCONDITIONAL_CALL]
+  1400a01cf in FUN_1400a0160@1400a0160 [UNCONDITIONAL_CALL]
+  1400a0262 in FUN_1400a01f0@1400a01f0 [UNCONDITIONAL_CALL]
+  1400a02ef in FUN_1400a0280@1400a0280 [UNCONDITIONAL_CALL]
+  1400a0382 in FUN_1400a0310@1400a0310 [UNCONDITIONAL_CALL]
+  1400a0412 in FUN_1400a03a0@1400a03a0 [UNCONDITIONAL_CALL]
+  1400a04a2 in FUN_1400a0430@1400a0430 [UNCONDITIONAL_CALL]
+  1400a0532 in FUN_1400a04c0@1400a04c0 [UNCONDITIONAL_CALL]
+  1400a05c2 in FUN_1400a0550@1400a0550 [UNCONDITIONAL_CALL]
+  1400a0652 in FUN_1400a05e0@1400a05e0 [UNCONDITIONAL_CALL]
+  1400a06e2 in FUN_1400a0670@1400a0670 [UNCONDITIONAL_CALL]
+  1400a0772 in FUN_1400a0700@1400a0700 [UNCONDITIONAL_CALL]
+  1400a0802 in FUN_1400a0790@1400a0790 [UNCONDITIONAL_CALL]
+  1400a0892 in FUN_1400a0820@1400a0820 [UNCONDITIONAL_CALL]
+  1400a0922 in FUN_1400a08b0@1400a08b0 [UNCONDITIONAL_CALL]
+  1400a09b2 in FUN_1400a0940@1400a0940 [UNCONDITIONAL_CALL]
+  1400a0a42 in FUN_1400a09d0@1400a09d0 [UNCONDITIONAL_CALL]
+  1400a0ad2 in FUN_1400a0a60@1400a0a60 [UNCONDITIONAL_CALL]
+  1400a0b62 in FUN_1400a0af0@1400a0af0 [UNCONDITIONAL_CALL]
+  1400a0bf2 in FUN_1400a0b80@1400a0b80 [UNCONDITIONAL_CALL]
+  1400a0c82 in FUN_1400a0c10@1400a0c10 [UNCONDITIONAL_CALL]
+  1400a0d12 in FUN_1400a0ca0@1400a0ca0 [UNCONDITIONAL_CALL]
+  1400a0da2 in FUN_1400a0d30@1400a0d30 [UNCONDITIONAL_CALL]
+  1400a0e32 in FUN_1400a0dc0@1400a0dc0 [UNCONDITIONAL_CALL]
+  1400a0ec2 in FUN_1400a0e50@1400a0e50 [UNCONDITIONAL_CALL]
+  1400a0f52 in FUN_1400a0ee0@1400a0ee0 [UNCONDITIONAL_CALL]
+  1400a0fe2 in FUN_1400a0f70@1400a0f70 [UNCONDITIONAL_CALL]
+  1400a106f in FUN_1400a1000@1400a1000 [UNCONDITIONAL_CALL]
+  1400a1102 in FUN_1400a1090@1400a1090 [UNCONDITIONAL_CALL]
+  1400a1192 in FUN_1400a1120@1400a1120 [UNCONDITIONAL_CALL]
+  1400a1222 in FUN_1400a11b0@1400a11b0 [UNCONDITIONAL_CALL]
+  1400a12b2 in FUN_1400a1240@1400a1240 [UNCONDITIONAL_CALL]
+  1400a133f in FUN_1400a12d0@1400a12d0 [UNCONDITIONAL_CALL]
+  1400a13d2 in FUN_1400a1360@1400a1360 [UNCONDITIONAL_CALL]
+  ...
+calls: [FUN_1401080b0@1401080b0]
+
+void FUN_140107fd0(ulonglong param_1,ulonglong param_2)
+
+{
+  FUN_1401080b0(*(ulonglong *)(&DAT_1416cf920 + (param_1 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 8 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 0x10 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 0x18 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 0x20 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 0x28 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 0x30 & 0xff) * 8) & param_2,
+                *(ulonglong *)(&DAT_1416cf920 + (param_1 >> 0x38) * 8) & param_2);
+  return;
+}
+
+
+
+==================== 140107f80 ====================
+function FUN_140107f80 @ 140107f80 size 66
+callers (560):
+  14009fd40 in FUN_14009fce0@14009fce0 [UNCONDITIONAL_CALL]
+  14009fdd0 in FUN_14009fd70@14009fd70 [UNCONDITIONAL_CALL]
+  14009fe60 in FUN_14009fe00@14009fe00 [UNCONDITIONAL_CALL]
+  14009fef0 in FUN_14009fe90@14009fe90 [UNCONDITIONAL_CALL]
+  14009ff80 in FUN_14009ff20@14009ff20 [UNCONDITIONAL_CALL]
+  1400a0010 in FUN_14009ffb0@14009ffb0 [UNCONDITIONAL_CALL]
+  1400a00a0 in FUN_1400a0040@1400a0040 [UNCONDITIONAL_CALL]
+  1400a0130 in FUN_1400a00d0@1400a00d0 [UNCONDITIONAL_CALL]
+  1400a01bd in FUN_1400a0160@1400a0160 [UNCONDITIONAL_CALL]
+  1400a0250 in FUN_1400a01f0@1400a01f0 [UNCONDITIONAL_CALL]
+  1400a02dd in FUN_1400a0280@1400a0280 [UNCONDITIONAL_CALL]
+  1400a0370 in FUN_1400a0310@1400a0310 [UNCONDITIONAL_CALL]
+  1400a0400 in FUN_1400a03a0@1400a03a0 [UNCONDITIONAL_CALL]
+  1400a0490 in FUN_1400a0430@1400a0430 [UNCONDITIONAL_CALL]
+  1400a0520 in FUN_1400a04c0@1400a04c0 [UNCONDITIONAL_CALL]
+  1400a05b0 in FUN_1400a0550@1400a0550 [UNCONDITIONAL_CALL]
+  1400a0640 in FUN_1400a05e0@1400a05e0 [UNCONDITIONAL_CALL]
+  1400a06d0 in FUN_1400a0670@1400a0670 [UNCONDITIONAL_CALL]
+  1400a0760 in FUN_1400a0700@1400a0700 [UNCONDITIONAL_CALL]
+  1400a07f0 in FUN_1400a0790@1400a0790 [UNCONDITIONAL_CALL]
+  1400a0880 in FUN_1400a0820@1400a0820 [UNCONDITIONAL_CALL]
+  1400a0910 in FUN_1400a08b0@1400a08b0 [UNCONDITIONAL_CALL]
+  1400a09a0 in FUN_1400a0940@1400a0940 [UNCONDITIONAL_CALL]
+  1400a0a30 in FUN_1400a09d0@1400a09d0 [UNCONDITIONAL_CALL]
+  1400a0ac0 in FUN_1400a0a60@1400a0a60 [UNCONDITIONAL_CALL]
+  1400a0b50 in FUN_1400a0af0@1400a0af0 [UNCONDITIONAL_CALL]
+  1400a0be0 in FUN_1400a0b80@1400a0b80 [UNCONDITIONAL_CALL]
+  1400a0c70 in FUN_1400a0c10@1400a0c10 [UNCONDITIONAL_CALL]
+  1400a0d00 in FUN_1400a0ca0@1400a0ca0 [UNCONDITIONAL_CALL]
+  1400a0d90 in FUN_1400a0d30@1400a0d30 [UNCONDITIONAL_CALL]
+  1400a0e20 in FUN_1400a0dc0@1400a0dc0 [UNCONDITIONAL_CALL]
+  1400a0eb0 in FUN_1400a0e50@1400a0e50 [UNCONDITIONAL_CALL]
+  1400a0f40 in FUN_1400a0ee0@1400a0ee0 [UNCONDITIONAL_CALL]
+  1400a0fd0 in FUN_1400a0f70@1400a0f70 [UNCONDITIONAL_CALL]
+  1400a105d in FUN_1400a1000@1400a1000 [UNCONDITIONAL_CALL]
+  1400a10f0 in FUN_1400a1090@1400a1090 [UNCONDITIONAL_CALL]
+  1400a1180 in FUN_1400a1120@1400a1120 [UNCONDITIONAL_CALL]
+  1400a1210 in FUN_1400a11b0@1400a11b0 [UNCONDITIONAL_CALL]
+  1400a12a0 in FUN_1400a1240@1400a1240 [UNCONDITIONAL_CALL]
+  1400a132d in FUN_1400a12d0@1400a12d0 [UNCONDITIONAL_CALL]
+  1400a13c0 in FUN_1400a1360@1400a1360 [UNCONDITIONAL_CALL]
+  ...
+calls: [FUN_140107f80@140107f80, FUN_140107fd0@140107fd0]
+
+undefined8 FUN_140107f80(char *param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (*param_1 == '\0') {
+    return 0x8040201008040201;
+  }
+  uVar1 = FUN_140107f80(param_1 + 1);
+  uVar1 = FUN_140107fd0(*(undefined8 *)(&DAT_1416d0120 + (longlong)*param_1 * 8),uVar1);
+  return uVar1;
+}
+
+

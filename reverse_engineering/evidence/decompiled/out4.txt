@@ -1,0 +1,38 @@
+
+==================== 1401080b0 ====================
+function FUN_1401080b0 @ 1401080b0 size 425
+callers (2):
+  14010808b in FUN_140107fd0@140107fd0 [UNCONDITIONAL_CALL]
+  14210a2d4 in ? [DATA]
+calls: []
+
+ulonglong FUN_1401080b0(ulonglong param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+                       ulonglong param_5,ulonglong param_6,ulonglong param_7,ulonglong param_8)
+
+{
+  param_4 = param_4 >> 0x20 ^ param_4;
+  param_5 = param_5 << 0x20 ^ param_5;
+  param_3 = param_3 >> 0x20 ^ param_3;
+  param_8 = param_8 << 0x20 ^ param_8;
+  param_2 = param_2 >> 0x20 ^ param_2;
+  param_7 = param_7 << 0x20 ^ param_7;
+  param_1 = param_1 >> 0x20 ^ param_1;
+  param_6 = param_6 << 0x20 ^ param_6;
+  param_3 = param_3 << 0x10 ^ param_3;
+  param_8 = param_8 << 0x10 ^ param_8;
+  param_6 = param_6 >> 0x10 ^ param_6;
+  param_2 = param_2 >> 0x10 ^ param_2;
+  param_5 = param_5 >> 0x10 ^ param_5;
+  param_1 = param_1 >> 0x10 ^ param_1;
+  param_7 = param_7 << 0x10 ^ param_7;
+  param_4 = param_4 << 0x10 ^ param_4;
+  return param_7 & 0xff000000000000 ^
+         (param_7 & 0xff000000000000ff ^ (ulonglong)((uint)param_1 & 0xff00) ^ param_3 & 0xff000000
+         ^ param_5 & 0xff0000000000) >> 8 ^
+         (param_2 & 0xff ^ (ulonglong)((uint)param_4 & 0xff0000) ^ param_6 & 0xff00000000) << 8 ^
+         (param_8 << 8 ^ param_8) & 0xff00000000000000 ^ param_1 & 0xff ^
+         (ulonglong)((uint)param_3 & 0xff0000) ^ param_5 & 0xff00000000 ^
+         (ulonglong)((uint)param_2 & 0xff00) ^ param_4 & 0xff000000 ^ param_6 & 0xff0000000000;
+}
+
+

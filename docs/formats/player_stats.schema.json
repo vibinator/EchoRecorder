@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ecranked.player_stats.v1",
+  "title": "Per-player combat stats for one match (combat_stats/<SessionID>/<name>.json)",
+  "description": "The upload format: one file per non-spectator player per match. Every stat is {\"op\": \"add\", \"val\": number}, meaning 'add val to the player's running total', so these files are per-match increments, not lifetime totals. Written by APICapture. Read FORMATS.md before parsing.",
+  "type": "object",
+  "required": ["format", "schema_version", "displayname", "userid", "sessionid", "stats"],
+  "properties": {
+    "format": {"const": "ecranked.player_stats"},
+    "schema_version": {"const": 1},
+    "displayname": {"type": "string", "description": "Player name during the match."},
+    "userid": {"type": ["string", "null"], "pattern": "^[0-9]+$", "description": "Stable account id as DECIMAL TEXT (64-bit, never a double). null if it could not be read. Files written before userids were recorded may lack it."},
+    "sessionid": {"type": "string", "pattern": "^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$", "description": "The match id; same as the folder name."},
+    "mode": {"const": "echo_combat", "description": "Game mode: these are Echo Combat matches. Files written before this field was added lack it."},
+    "lobby_type": {"const": "public", "description": "Lobby type: these are public matches. Files written before this field was added lack it."},
+    "stats": {
+      "type": "object",
+      "required": ["combat"],
+      "properties": {
+        "combat": {
+          "type": "object",
+          "required": ["CombatAssists", "CombatDamage", "CombatDamageTaken", "CombatDamageTakenRaw", "CombatDeaths", "CombatEliminations", "CombatHillCaptures", "CombatHillDefends", "CombatKills", "CombatObjectiveDamage", "CombatObjectiveEliminations", "CombatObjectiveTime"],
+          "additionalProperties": {"$ref": "#/$defs/stat"},
+          "description": "Game stat name -> increment. CombatDamageTaken and CombatDamageTakenRaw are always 0 for spectator captures (not provided to spectators). Names starting with Combat are the game's own stat names."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stat": {
+      "type": "object",
+      "required": ["op", "val"],
+      "properties": {"op": {"const": "add"}, "val": {"type": "number", "description": "Whole numbers for counts (kills...), decimals for damage and time. A count can be written as 3 or 3.0: treat both as the same."}}
+    }
+  },
+  "$comment": "File name: the name with characters not allowed in Windows file names replaced by _ . Two players with the same name in one match could collide; always read displayname and userid from INSIDE the file, never from the file name."
+}

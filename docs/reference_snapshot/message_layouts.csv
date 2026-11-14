@@ -1,0 +1,28 @@
+message,offset,type,meaning,status
+R15NetDamageablePlayerKilled,+0x00,u32,event object id (same for every kill in a match: 0x1dc28e),partly decoded
+R15NetDamageablePlayerKilled,+0x04,f32,constant 1.2,partly decoded
+R15NetDamageablePlayerKilled,+0x08,u64,weapon symbol (CSymbol64),verified: 20/20 kills vs replay
+R15NetDamageablePlayerKilled,+0x10,u32,killed playerid,verified: 20/20
+R15NetDamageablePlayerKilled,+0x14,u32,killer playerid,verified: 20/20
+R15NetGameFireGun,+0x00,u32,gun instance id (differs per player and weapon),observed
+R15NetGameFireGun,+0x04..+0x10,4xf32,unit quaternion (muzzle orientation),probable
+R15NetGameFireGun,+0x14..+0x1c,3xf32,muzzle position (within 1.0 of the shooter's hand in 1281/1282 shots),verified
+R15NetGameFireGun,+0x20,f32,always 1.0,observed
+R15NetGameFireGun,+0x24..+0x2c,3xf32,aim point (end of the shot ray),probable
+R15NetGameFireGun,+0x30,f32,"per-weapon value: rifle 11, assault 9, smg 6, magnum 50, scout ~55-60 (falls with range), rocket 30, blaster 2, chain 7",observed; meaning unconfirmed (damage per bullet?)
+R15NetGameFireGun,+0x34,u32,shooter playerid,verified: 1282/1282
+R15NetGameFireGun,+0x38,u64,shot id (unique per shot),observed
+R15NetAbilityActivate,+0x00,u32,playerid,verified
+R15NetAbilityActivate,+0x04,u32,"1 = tacmod switched on, 0 = switched off",verified
+R15NetAbilityCooldown,+0x00,u32,playerid (sent when the tacmod cooldown starts),probable
+R15NetGameActivateHealBubbleMsg,+0x10,u32,playerid who used the heal bubble,probable
+R15StunPlayerMsg,+0x00,u32,stunned playerid,verified: stunner carried the stun ordnance (2/2)
+R15StunPlayerMsg,+0x04,u32,stunner playerid,verified (2/2)
+R15StunPlayerMsg,+0x08,f32,stun duration in seconds (1.75 in all 4 seen),observed
+R15NetReliableStatUpdate,+0x00,u32,player index (1..10 = playerid); then a NUL-terminated JSON text,observed
+R15NetReliableStatUpdate,+0x04..,json,"the game's own stat update, e.g. {""CombatKills"":{""op"":""add"",""val"":1}}; only 8 stats ever sent: CombatDamage, Eliminations, ObjectiveDamage, Assists, Deaths, Kills, ObjectiveTime, ObjectiveEliminations","verified from 1,529 messages"
+R15NetExplosionPlayerDamage,+0x10..+0x18,3xf32,position (explosion / hit point),probable
+R15NetExplosionPlayerDamage,+0x20,u32,"0x09d534f0 + n for the hit player (n = index), 0xffffffff when none",observed
+R15ForcePushPlayer,+0x00..+0x08,3xf32,push direction (unit vector),probable
+R15NetCooldownActive / R15NetCooldownRefund,+0x00,u32,"0x09d534f0 + n (n = 0..7, likely a player or slot index)",observed
+R15NetDamageableDealDamage,+0x14,f32,"decreasing number (410.5, 406, 376 ...): looks like an objective's health",observed; unconfirmed

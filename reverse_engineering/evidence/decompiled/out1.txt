@@ -1,0 +1,133 @@
+
+==================== 140d264c0 ====================
+function FUN_140d264c0 @ 140d264c0 size 423
+callers (5):
+  140d19f3a in FUN_140d19ed0@140d19ed0 [DATA]
+  140d19f41 in FUN_140d19ed0@140d19ed0 [DATA]
+  141f8409c in ? [DATA]
+  141f840d8 in ? [DATA]
+  14217c754 in ? [DATA]
+calls: [FUN_140113a90@140113a90, FUN_140510060@140510060]
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_140d264c0(longlong *param_1,longlong param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ushort uVar6;
+  longlong lVar7;
+  longlong lVar8;
+  undefined8 *puVar9;
+  undefined4 uVar10;
+  ushort uVar11;
+  undefined4 local_res8;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined1 local_48 [16];
+  undefined1 local_38 [16];
+  
+  lVar7 = FUN_140113a90(*(undefined8 *)(param_1[0x10] + 8));
+  if (*(short *)(lVar7 + 0xde) != 0) {
+    uVar6 = *(ushort *)(lVar7 + 0x178) >> 10 & 7;
+    uVar11 = 0xffff;
+    if (uVar6 < 5) {
+      uVar11 = uVar6;
+    }
+    if ((uVar11 - 2 & 0xfffd) == 0) {
+      lVar7 = *(longlong *)(param_2 + 0x10);
+      uVar11 = 0;
+      uVar2 = *(undefined4 *)(lVar7 + 0x14);
+      uVar3 = *(undefined4 *)(lVar7 + 0x10);
+      uVar4 = *(undefined8 *)(lVar7 + 8);
+      if (*(short *)((longlong)param_1 + 0xf4) != 0) {
+        do {
+          uStack_50 = (undefined4)uVar4;
+          uStack_4c = (undefined4)((ulonglong)uVar4 >> 0x20);
+          lVar7 = (ulonglong)uVar11 * 0x30 + param_1[0x1f];
+          puVar1 = (undefined4 *)
+                   (*(longlong *)(lVar7 + 0x10) + (ulonglong)*(uint *)(lVar7 + 0x2c) * 0x10);
+          *puVar1 = uVar2;
+          puVar1[1] = uVar3;
+          puVar1[2] = uStack_50;
+          puVar1[3] = uStack_4c;
+          *(int *)(lVar7 + 0x2c) = *(int *)(lVar7 + 0x2c) + 1;
+          uVar10 = *(undefined4 *)(lVar7 + 0x2c);
+          if ((ulonglong)*(uint *)(lVar7 + 0x2c) == *(ulonglong *)(lVar7 + 0x20)) {
+            uVar10 = 0;
+          }
+          *(longlong *)(lVar7 + 0x18) = *(longlong *)(lVar7 + 0x18) + 1;
+          *(undefined4 *)(lVar7 + 0x2c) = uVar10;
+          lVar7 = param_1[0x10];
+          uVar6 = *(ushort *)(param_1[0x1b] + (ulonglong)uVar11 * 2);
+          local_res8 = CONCAT22(*(undefined2 *)(param_1[0x19] + 2 + (ulonglong)uVar6 * 4),uVar6);
+          lVar8 = (**(code **)(*param_1 + 0x1d8))(param_1,local_48,local_res8);
+          uVar5 = *(undefined8 *)(lVar8 + 8);
+          puVar9 = (undefined8 *)(**(code **)(*param_1 + 0x1d8))(param_1,local_38,local_res8);
+          FUN_140510060(lVar7,_DAT_141c43cc8,*puVar9,uVar5,1);
+          uVar11 = uVar11 + 1;
+        } while (uVar11 < *(ushort *)((longlong)param_1 + 0xf4));
+      }
+    }
+  }
+  return;
+}
+
+
+
+==================== 140d19ed0 ====================
+function FUN_140d19ed0 @ 140d19ed0 size 328
+callers (2):
+  141cade80 in ? [DATA]
+  14217c160 in ? [DATA]
+calls: [FUN_1400ce370@1400ce370, FUN_140107f80@140107f80, FUN_140107fd0@140107fd0, FUN_140113a90@140113a90, FUN_140f80ed0@140f80ed0, _Init_thread_footer@1414ed4bc, _Init_thread_header@1414ed51c]
+
+void FUN_140d19ed0(longlong param_1)
+
+{
+  int iVar1;
+  int *piVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  code *local_res8;
+  longlong local_28;
+  undefined1 local_20 [16];
+  code *local_10;
+  
+  lVar4 = FUN_140113a90(*(undefined8 *)(*(longlong *)(param_1 + 0x80) + 8));
+  if (((byte)**(undefined4 **)(lVar4 + 0x2da0) >> 2 & 1) == 0) {
+    piVar2 = *(int **)(lVar4 + 0x30);
+    do {
+      do {
+      } while (*piVar2 != 0);
+      LOCK();
+      iVar1 = *piVar2;
+      if (iVar1 == 0) {
+        *piVar2 = 1;
+      }
+      UNLOCK();
+    } while (iVar1 != 0);
+    uVar3 = *(undefined8 *)(lVar4 + 0x28c8);
+    local_res8 = FUN_140d264c0;
+    local_10 = FUN_14013ccf0;
+    local_28 = param_1;
+    FUN_1400ce370(local_20,&local_res8,8);
+    if ((*(int *)(*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) +
+                 0x260) < DAT_14209fc10) &&
+       (_Init_thread_header(&DAT_14209fc10), DAT_14209fc10 == -1)) {
+      uVar5 = FUN_140107f80("R15NetDamageablePlayerKilled");
+      DAT_14209fc08 = FUN_140107fd0(0x6d451003fb4b172e,uVar5);
+      _Init_thread_footer(&DAT_14209fc10);
+    }
+    FUN_140f80ed0(uVar3,DAT_14209fc08,1,&local_28,0);
+    *piVar2 = 0;
+  }
+  return;
+}
+
+

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# replays and match reports used by the tests (large, and other people's matches)
+data/
+# the map models the wall grids are built from (see README: "Rebuilding the map data")
+maps3d/
+static_cameras.json
+spectator_camera.settings.json

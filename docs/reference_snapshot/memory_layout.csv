@@ -1,0 +1,25 @@
+structure,offset,meaning,status,source
+request,+0x18,net-state pointer,combat_api-docs,RE-EVIDENCE
+net-state,+0xdc,mapping extent,combat_api-docs,RE-EVIDENCE
+net-state,+0xe2,entrant count (uint16),combat_api-docs,RE-EVIDENCE
+net-state,+0x138,handle table (4-byte entries),combat_api-docs,RE-EVIDENCE
+net-state,+0x178,entrant array,combat_api-docs,RE-EVIDENCE
+entrant,stride 0x250,"size of one entrant; packed word: team=(p>>10)&7, handle=p&0x1f",combat_api-docs,RE-EVIDENCE
+net-state,+0x7098 + slot*0x4d08,per-slot match-stat block base,combat_api-docs,RE-EVIDENCE
+stat record (48 B),+0x1c / +0x20 / +0x24,accumulation control / value / sample count,combat_api-docs,RE-EVIDENCE
+stat slot,+0x580,CombatKills (int),combat_api-docs,RE-EVIDENCE
+stat slot,+0x5b0,CombatAssists (int),combat_api-docs,RE-EVIDENCE
+stat slot,+0x5e0,CombatDeaths (int),combat_api-docs,RE-EVIDENCE
+stat slot,+0x610,CombatDamage (float),combat_api-docs,RE-EVIDENCE
+stat slot,+0x640,"CombatDamageTaken -> damage_taken_raw (float, does not advance)",combat_api-docs,RE-EVIDENCE
+stat slot,+0x670,CombatEliminations (int),combat_api-docs,RE-EVIDENCE
+stat slot,+0x6a0,CombatObjectiveEliminations (int),combat_api-docs,RE-EVIDENCE
+stat slot,+0x6d0,CombatObjectiveTime (float),combat_api-docs,RE-EVIDENCE
+stat slot,+0x700,CombatObjectiveDamage (float),combat_api-docs,RE-EVIDENCE
+stat slot,+0x9d0,CombatDamageAbsorbed -> damage_taken (float; 0 for every player in our captures),combat_api-docs,RE-EVIDENCE
+stat slot,+0xa00,CombatHillCaptures (int),combat_api-docs,RE-EVIDENCE
+stat slot,+0xa30,CombatHillDefends (int),combat_api-docs,RE-EVIDENCE
+kill message,+0x10 -> payload,pointer to the kill payload,combat_api-docs,RE-EVIDENCE
+kill payload,+0x14 / +0x10 / +0x08,killer id (u32) / killed id (u32) / weapon symbol (u64),combat_api-docs,RE-EVIDENCE
+dispatcher registry,+0x5e0 / +0x5f8 / +0x640 / +0x648,handler hash table buckets / pages / page size / handler pool (stride 0x30),confirmed-disassembly,Ghidra 0xf80860
+handler entry (0x30),"+0x28 callback, +0x10 context, +0x18 argument block","what the dispatcher calls: callback(context, &args, payload, size, ?, peer)",confirmed-disassembly,Ghidra 0xf80860

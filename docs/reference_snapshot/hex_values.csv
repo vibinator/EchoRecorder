@@ -1,0 +1,278 @@
+category,name,hex,meaning,status,source
+game,PE TimeDateStamp,0x6452dff6,identifies the supported echovr.exe build,confirmed-runtime,PE header of this PC's echovr.exe
+game,SizeOfImage,0x2231000,image size of the supported build,confirmed-runtime,PE header
+game,Image base,0x140000000,preferred load address (RVA + this = VA),confirmed-disassembly,Ghidra
+game,SHA-256,0xb6d08277e5846900c81004b64b298df6acba834b69700a640b758bda94a52043,hash of echovr.exe 34.4.631547.1,confirmed-runtime,computed on this PC; matches combat_api RE-EVIDENCE
+game,Message seed,0x6d451003fb4b172e,mixed with name_hash(name) to give a network message symbol,confirmed-disassembly,FUN_140d19ed0; reproduces 45/45 game symbols
+game,Hash start value,0x8040201008040201,initial value of name_hash (empty string),confirmed-disassembly,FUN_140107f80
+game,Hash table 1 (VA),0x1416cf920,"256 qwords, used by mix()",confirmed-disassembly,FUN_140107fd0
+game,Hash table 2 (VA),0x1416d0120,"256 qwords, indexed by character",confirmed-disassembly,FUN_140107f80
+game,Kill message symbol slot (VA),0x14209fc08,cached symbol of R15NetDamageablePlayerKilled,confirmed-disassembly,FUN_140d19ed0
+function,Combat /session serializer,0x15c290,"void(request*, Json*) - hooked by combat_api to add stats",combat_api-docs,RE-EVIDENCE
+function,Arena /session serializer,0x155c80,range 0x155c80..0x157916,combat_api-docs,RE-EVIDENCE
+function,Shared session metadata,0x1b2ebb,range 0x1b2ebb..0x1b3767,combat_api-docs,RE-EVIDENCE
+function,/session listener + routes,0x1b869f,range 0x1b869f..0x1b91c6; routes /session /camera_transform /camera_mode /ui_visibility /nameplates_visibility /minimap_visibility /enemy_team_muted /team_muted /player_bones,combat_api-docs,RE-EVIDENCE
+function,Kill ticker PlayerKilled callback,0xd264c0,"void(kill_ticker*, const message*) - hooked by combat_api",combat_api-docs,RE-EVIDENCE; confirmed in our disassembly
+function,Kill ticker OnEnabledAfterComponents,0xd19ed0,registers 0xd264c0 for R15NetDamageablePlayerKilled,confirmed-disassembly,Ghidra
+function,Player name helper,0x1c98c0,"const char*(net*, uint16 entrant)",combat_api-docs,RE-EVIDENCE
+function,JSON int setter,0x5fd4f0,"void(Json*, path, int64)",combat_api-docs,RE-EVIDENCE
+function,JSON float setter,0x5fdb10,"void(Json*, path, float)",combat_api-docs,RE-EVIDENCE
+function,JSON string setter,0x5fdb30,"void(Json*, path, const char*)",combat_api-docs,RE-EVIDENCE
+function,Network message dispatcher,0xf80860,"void(registry, symbol, ?, peer, payload, size) - hooked by EchoEventLog; calls every handler of a message",confirmed-runtime,Ghidra + event log (469k messages)
+function,Message handler subscribe,0xf80ed0,"ushort(registry, symbol, priority, handler*, flag) - 192 callers",confirmed-disassembly,Ghidra
+function,name_hash(const char*),0x107f80,game's 64-bit name hash (recursive),confirmed-runtime,"reimplemented, 45/45 match"
+function,"hash mix(a, b)",0x107fd0,table lookups + shuffle,confirmed-runtime,"reimplemented, 45/45 match"
+function,hash shuffle,0x1080b0,8-way byte shuffle used by mix(),confirmed-disassembly,Ghidra
+function,Pack-and-send helper (unverified),0xf81110,stores a queued message in a pool (5 callers),unknown,"Ghidra, not analysed"
+layout,request +0x18,+0x18,net-state pointer,combat_api-docs,RE-EVIDENCE
+layout,net-state +0xdc,+0xdc,mapping extent,combat_api-docs,RE-EVIDENCE
+layout,net-state +0xe2,+0xe2,entrant count (uint16),combat_api-docs,RE-EVIDENCE
+layout,net-state +0x138,+0x138,handle table (4-byte entries),combat_api-docs,RE-EVIDENCE
+layout,net-state +0x178,+0x178,entrant array,combat_api-docs,RE-EVIDENCE
+layout,entrant stride 0x250,stride 0x250,"size of one entrant; packed word: team=(p>>10)&7, handle=p&0x1f",combat_api-docs,RE-EVIDENCE
+layout,net-state +0x7098 + slot*0x4d08,+0x7098 + slot*0x4d08,per-slot match-stat block base,combat_api-docs,RE-EVIDENCE
+layout,stat record (48 B) +0x1c / +0x20 / +0x24,+0x1c / +0x20 / +0x24,accumulation control / value / sample count,combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x580,+0x580,CombatKills (int),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x5b0,+0x5b0,CombatAssists (int),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x5e0,+0x5e0,CombatDeaths (int),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x610,+0x610,CombatDamage (float),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x640,+0x640,"CombatDamageTaken -> damage_taken_raw (float, does not advance)",combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x670,+0x670,CombatEliminations (int),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x6a0,+0x6a0,CombatObjectiveEliminations (int),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x6d0,+0x6d0,CombatObjectiveTime (float),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x700,+0x700,CombatObjectiveDamage (float),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0x9d0,+0x9d0,CombatDamageAbsorbed -> damage_taken (float; 0 for every player in our captures),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0xa00,+0xa00,CombatHillCaptures (int),combat_api-docs,RE-EVIDENCE
+layout,stat slot +0xa30,+0xa30,CombatHillDefends (int),combat_api-docs,RE-EVIDENCE
+layout,kill message +0x10 -> payload,+0x10 -> payload,pointer to the kill payload,combat_api-docs,RE-EVIDENCE
+layout,kill payload +0x14 / +0x10 / +0x08,+0x14 / +0x10 / +0x08,killer id (u32) / killed id (u32) / weapon symbol (u64),combat_api-docs,RE-EVIDENCE
+layout,dispatcher registry +0x5e0 / +0x5f8 / +0x640 / +0x648,+0x5e0 / +0x5f8 / +0x640 / +0x648,handler hash table buckets / pages / page size / handler pool (stride 0x30),confirmed-disassembly,Ghidra 0xf80860
+layout,"handler entry (0x30) +0x28 callback, +0x10 context, +0x18 argument block","+0x28 callback, +0x10 context, +0x18 argument block","what the dispatcher calls: callback(context, &args, payload, size, ?, peer)",confirmed-disassembly,Ghidra 0xf80860
+weapon,assault,0x2fd69c8c5f615b9e,kill weapon symbol,combat_api-docs,combat_api
+weapon,blaster,0x2fd5839e4d605298,kill weapon symbol,combat_api-docs,combat_api
+weapon,blaster_cone,0x0f642a34f8d049ab,kill weapon symbol,echo-symbols (hash reproduces the 15 known),combat_api
+weapon,det,0xc8e8d0b1a894e7fe,kill weapon symbol,combat_api-docs,combat_api
+weapon,grenade,0x2fd09d9a5075538f,kill weapon symbol,combat_api-docs,combat_api
+weapon,magnum,0x41d2ca3c1d2d1213,kill weapon symbol,echo-symbols (hash reproduces the 15 known),combat_api
+weapon,r15_ord_arc,0xd5ebbf55f4b5fda1,kill weapon symbol,combat_api-docs,combat_api
+weapon,r15_ord_burst,0x5b370a0a8f236fe0,kill weapon symbol,combat_api-docs,combat_api
+weapon,r15_ord_det,0xd5ebbf55f4b0eab6,kill weapon symbol,combat_api-docs,combat_api
+weapon,r15_ord_dot,0xd5ebbf55f4b0e0b6,kill weapon symbol,combat_api-docs,combat_api
+weapon,r15_ord_drone,0x5b370a0c883e72f1,kill weapon symbol,combat_api-docs,combat_api
+weapon,r15_ord_loc,0xd5ebbf55f4b8e0a1,kill weapon symbol,combat_api-docs,combat_api
+weapon,r15_ord_stun,0xa2ca32a57a66308c,kill weapon symbol,combat_api-docs,combat_api
+weapon,rifle,0xe32dc7c8d08948b5,kill weapon symbol,echo-symbols (hash reproduces the 15 known),combat_api
+weapon,rocket,0x41d2d5321928020a,kill weapon symbol,combat_api-docs,combat_api
+weapon,rocket_aoe,0x110f59bd67eba78d,kill weapon symbol,echo-symbols (hash reproduces the 15 known),combat_api
+weapon,scout,0xe32dc7c9da8051a4,kill weapon symbol,combat_api-docs,combat_api
+weapon,scout_aoe,0x03827748e8bedae7,kill weapon symbol,echo-symbols (hash reproduces the 15 known),combat_api
+weapon,shotgun,0x2fc487904a734284,kill weapon symbol,combat_api-docs,combat_api
+weapon,smg,0xc8e8d0b1a883efed,kill weapon symbol,echo-symbols (hash reproduces the 15 known),combat_api
+weapon,stun,0xc8c33e4829670bbe,kill weapon symbol,combat_api-docs,combat_api
+message,,0x014c925361833bf6,seen 144x,unknown,event log / derived
+message,R15NetUIUserChangedSettings,0x032d1569cbfd89bd,seen 0x,derived,event log / derived
+message,,0x03e01d2bd46a86c0,seen 2997x,unknown,event log / derived
+message,R15NetTetherConnectionBroken,0x05fc60a690faebbf,seen 0x,derived,event log / derived
+message,R15NetAbilityActivate,0x06604436ae89aae0,seen 342x,confirmed-runtime,event log / derived
+message,,0x06877b856e8d785f,seen 10x,unknown,event log / derived
+message,R15NetBitFieldRequest,0x06bc9290c472273a,seen 0x,derived,event log / derived
+message,R15RequestDebugInputRecording,0x0bd85a5dd54bacd6,seen 0x,derived,event log / derived
+message,R15NetSaveLoadoutPartial,0x0d12f3b7fa1d20a0,seen 0x,derived,event log / derived
+message,R15RemoveStun,0x0d82d66c7ebdc8f5,seen 0x,derived,event log / derived
+message,R15NetGameplayTeleportPlayerRequest,0x0fbac5d994dde2e8,seen 0x,derived,event log / derived
+message,R15NetBotActivateScenario,0x0fdaad6014282fa7,seen 0x,derived,event log / derived
+message,,0x0fed6de7c416da1f,seen 15x,unknown,event log / derived
+message,R15NetBalanceSettingsClientReady,0x10ec6147d112e1e4,seen 0x,derived,event log / derived
+message,,0x1175ae5766f221aa,seen 11x,unknown,event log / derived
+message,R15NetBitFieldResponse,0x13f6ad878f60cb05,seen 8x,confirmed-runtime,event log / derived
+message,SNSLobbyEntrantRemoved,0x14e263c1784783c0,seen 0x,derived,event log / derived
+message,,0x174ea9b31846fe3a,seen 10x,unknown,event log / derived
+message,R15NetPayloadUpdateMiscStateReliable,0x17d4cde80c164a9a,seen 383x,confirmed-runtime,event log / derived
+message,SBroadcasterRequestEncodingResetEvent,0x17d8b8f73d936d29,seen 0x,derived,event log / derived
+message,R15NetNewUnlocks,0x187008fe3940a327,seen 10x,confirmed-runtime,event log / derived
+message,SNSLobbySessionFailurev4,0x1e4f16e5b315cbaf,seen 0x,derived,event log / derived
+message,R15ForcePushPlayer,0x1e7cda39027bb6cc,seen 29x,confirmed-runtime,event log / derived
+message,R15NetUIDecSettingMsg,0x1ef9c84f7285f216,seen 0x,derived,event log / derived
+message,SNSLobbySessionSuccessv5,0x1fd30447e507bfb1,seen 0x,derived,event log / derived
+message,R15StunMsg,0x1feb495968559bc3,seen 0x,derived,event log / derived
+message,R15NetSensorPing,0x2050928ad5a3b7d4,seen 105x,confirmed-runtime,event log / derived
+message,,0x2068c0f03b4b8f25,seen 75x,unknown,event log / derived
+message,R15NetUserAssignTeamResponse,0x212d30f7f0093a97,seen 0x,derived,event log / derived
+message,SNSLobbyEntrantDataChanged,0x24cc733e2f65dc1f,seen 0x,derived,event log / derived
+message,SNSLobbyHostDisconnected,0x2627f60910d7a65c,seen 0x,derived,event log / derived
+message,SNSLobbyStartSessionv4,0x26a3c6d6fd33f791,seen 0x,derived,event log / derived
+message,SBroadcasterResetEncodingEvent,0x26f5dc147080b673,seen 0x,derived,event log / derived
+message,SNSLobbySessionError,0x28d47350ce6c2f2b,seen 0x,derived,event log / derived
+message,SNSLobbyHostDataChanged,0x2a5682ec0454d330,seen 0x,derived,event log / derived
+message,R15NetGameInputPullPinMsg,0x2adef00270bb598d,seen 0x,derived,event log / derived
+message,R15NetLeaderboardMsg,0x2ae390e83284b8aa,seen 0x,derived,event log / derived
+message,R15NetPayloadTrackpointReachedReliable,0x2b5e8480b5fbd1e3,seen 234x,confirmed-runtime,event log / derived
+message,,0x2cd38a848b5b9c73,seen 10x,unknown,event log / derived
+message,,0x2dd64ecd5b5f421c,seen 10x,unknown,event log / derived
+message,R15NetReplicatedDeltaUnreliableVars,0x2ded551babc46dbf,seen 43092x,confirmed-runtime,event log / derived
+message,R15NetTetherActivate,0x2ee0c0db2ce55ada,seen 0x,derived,event log / derived
+message,R15NetCaptureVolumeReset,0x3125c641e7b157bd,seen 4x,confirmed-runtime,event log / derived
+message,SNSLobbyAddEntrantAcceptedv2,0x32ab0b07fa33e361,seen 0x,derived,event log / derived
+message,R15NetActivateExplosion,0x36ad7f161cfba5a2,seen 0x,derived,event log / derived
+message,R15NetGameReplicateFireGunMsg,0x36db7e68743f5ffc,seen 0x,derived,event log / derived
+message,,0x39156563932117d6,seen 19x,unknown,event log / derived
+message,R15NetCooldownActive,0x39a7e87c23af7ac6,seen 192x,confirmed-runtime,event log / derived
+message,SNSLobbyUnlockEntrants,0x3a5f4918ed538c07,seen 0x,derived,event log / derived
+message,SNSLobbyJoinRejected,0x3b2bcd66d9ac6d1d,seen 0x,derived,event log / derived
+message,R15NetSaveLoadoutFailure,0x3eaa5d81cd06fde7,seen 0x,derived,event log / derived
+message,R15NetPayloadPosStateUpdateReliable,0x3ef8a408b935f46b,seen 270x,confirmed-runtime,event log / derived
+message,R15NetUnreliableStatUpdate,0x3fe43afc2a73c712,seen 0x,derived,event log / derived
+message,SNSRefreshProfileFromServer,0x4055852736ce2fe0,seen 0x,derived,event log / derived
+message,R15NetHealBubbleParamUpdate,0x40b2dd75fc72e38f,seen 637x,confirmed-runtime,event log / derived
+message,SNSLobbyAddEntrantRejectedv2,0x41c468721897650c,seen 0x,derived,event log / derived
+message,R15NetCooldownRefundRequest,0x440b3c21955733f8,seen 0x,derived,event log / derived
+message,SNSLobbyEntrantStatev2,0x461583eeb7c752ca,seen 0x,derived,event log / derived
+message,SNSLobbyRegistrationSuccess,0x4a0dfea3fa852706,seen 0x,derived,event log / derived
+message,R15NetSetOwner,0x4a2953dc4d5fbaed,seen 0x,derived,event log / derived
+message,R15NetGameplayTeleportPlayer,0x4d7fcb464e548b84,seen 0x,derived,event log / derived
+message,SBroadcasterConnectFailedEvent,0x4de4e7c569ec3465,seen 0x,derived,event log / derived
+message,SNSLobbySmiteEntrant,0x4e63f9ff5b3c280d,seen 0x,derived,event log / derived
+message,,0x4f513db80cc3e10a,seen 11x,unknown,event log / derived
+message,,0x5069b99c8b15cbd8,seen 11x,unknown,event log / derived
+message,R15NetGameSetMagazineState,0x5186cb60ac8ef1a2,seen 971x,confirmed-runtime,event log / derived
+message,R15NetDamageableDamageDealt,0x534e3b3f0f17e56b,seen 0x,derived,event log / derived
+message,R15NetTetherConnectingUpdate,0x54a9c1f67ca0a769,seen 0x,derived,event log / derived
+message,SBroadcasterIntroduceFailEvent,0x556848a718f96c44,seen 0x,derived,event log / derived
+message,SNSRefreshProfileForUser,0x561fe5692b9dde9b,seen 0x,derived,event log / derived
+message,R15NetGameDepositMagazine,0x56e20c9ef59659ef,seen 17x,confirmed-runtime,event log / derived
+message,R15NetGameInputFireGunMsg,0x58dfab8175b5a7c9,seen 0x,derived,event log / derived
+message,raw_ping_acknowledge,0x595c56e98f7308ca,seen 0x,derived,event log / derived
+message,R15NetUserVoipEvent,0x599b9fd3de2fa94f,seen 71132x,confirmed-runtime,event log / derived
+message,,0x59e4c5ea6e01083b,seen 23x,unknown,event log / derived
+message,,0x5ab932231c71660a,seen 5x,unknown,event log / derived
+message,R15NetReliableStatUpdate,0x5d84b0c2d4bb6cfc,seen 7033x,confirmed-runtime,event log / derived
+message,R15NetTouchOwnershipTransferMailbox,0x60fd8780fe4017f5,seen 0x,derived,event log / derived
+message,SNSLobbyEntrantTeamChanged,0x61229cc960474d10,seen 0x,derived,event log / derived
+message,,0x65b2feba429e1b02,seen 10x,unknown,event log / derived
+message,SNSLobbyJoinRequestv4,0x6614e8768ff7d5c7,seen 0x,derived,event log / derived
+message,R15NetPayloadUpdatedAutodriveReliable,0x66fac59368547aee,seen 3x,confirmed-runtime,event log / derived
+message,R15NetClientPingResponseMsg,0x67232ca3535df81c,seen 0x,derived,event log / derived
+message,R15NetDamageableLocallyTrackedDamage,0x690bb5171245edf2,seen 0x,derived,event log / derived
+message,R15NetCancelGoal,0x6af7784293e2edab,seen 0x,derived,event log / derived
+message,SNSLobbyMatchmakerStatusReceived,0x6ce7789bc092e891,seen 0x,derived,event log / derived
+message,R15NetTouchStateEvent,0x6d9a367ee21a5642,seen 13198x,confirmed-runtime,event log / derived
+message,R15NetComponentEvent,0x6e54d0d298bffb17,seen 17853x,confirmed-runtime,event log / derived
+message,R15NetTouchOwnershipTransferReliable,0x6f248c06a631d7cb,seen 0x,derived,event log / derived
+message,R15NetPlayerEquipmentUpdate,0x71c59625b07711b9,seen 700x,confirmed-runtime,event log / derived
+message,SNSLobbySettingsResponse,0x73e17b7a0a8496dc,seen 0x,derived,event log / derived
+message,SNSLobbyOwnerDataChanged,0x749e24b711147e06,seen 0x,derived,event log / derived
+message,SBroadcasterMsgEncodingFailEvent,0x75deea33cfb9d8a2,seen 0x,derived,event log / derived
+message,R15NetCooldownRefund,0x795fa17c1eb9ec3a,seen 182x,confirmed-runtime,event log / derived
+message,R15NetSocketLink,0x7b018e4c8a2badcd,seen 0x,derived,event log / derived
+message,R15NetReliableTeamStatUpdate,0x7ba444f7d419b1a2,seen 1586x,confirmed-runtime,event log / derived
+message,SNSLobbyHostConnectFailed,0x7c12a67e1c9d8ea3,seen 0x,derived,event log / derived
+message,R15NetPlayEmote,0x7c63c5877b0eee97,seen 61x,confirmed-runtime,event log / derived
+message,R15NetExplosionNothingHit,0x7da3136ff17537ed,seen 27314x,confirmed-runtime,event log / derived
+message,SNSLobbyLockEntrants,0x8095cd5e7dd3cc08,seen 0x,derived,event log / derived
+message,R15NetLoadoutNumberNotification,0x80af66bf1e67b474,seen 31x,confirmed-runtime,event log / derived
+message,R15NetTouchOwnershipDeclined,0x8255a3b48e69fd70,seen 0x,derived,event log / derived
+message,SNSLobbyHostState,0x8332b3c49f923109,seen 0x,derived,event log / derived
+message,SNSLobbyUpdatePings,0x834a2b4647720725,seen 0x,derived,event log / derived
+message,R15NetTouchOwnershipGranted,0x84745d47a4b31f27,seen 0x,derived,event log / derived
+message,R15NetTetherParamUpdate,0x8608d39bb1844776,seen 0x,derived,event log / derived
+message,R15NetDamageableShieldRepaired,0x87e6b4fa40a91118,seen 19x,confirmed-runtime,event log / derived
+message,R15NetTetherConnected,0x8886462c18d50130,seen 0x,derived,event log / derived
+message,R15NetGameplaySensorTriggered,0x889bac7502b461f5,seen 0x,derived,event log / derived
+message,SBroadcasterIntroduceReqEvent,0x8c9806d17446a975,seen 0x,derived,event log / derived
+message,R15NetBotSetGear,0x8d838b6e4df79b4e,seen 0x,derived,event log / derived
+message,,0x8f05b6735e916658,seen 76x,unknown,event log / derived
+message,R15NetPhysicsSimStateEvent,0x8f62adba23f15fe0,seen 126578x,confirmed-runtime,event log / derived
+message,R15NetIdsResponse,0x8f8af081af21cbe7,seen 19x,confirmed-runtime,event log / derived
+message,SNSLobbySetSpawnBotOnServer,0x90749770cb818388,seen 0x,derived,event log / derived
+message,SNSLobbyChatEntry,0x90980d5e30f2b879,seen 0x,derived,event log / derived
+message,SNSLobbyJoinComplete,0x922eba19c8e93d39,seen 0x,derived,event log / derived
+message,R15NetGameDestroyMagazine,0x94ff8d9ddf80936d,seen 185x,confirmed-runtime,event log / derived
+message,R15NetCaptureVolumeSpoofClaim,0x95206ad1af54d6dd,seen 0x,derived,event log / derived
+message,R15NetAutoTargetFireBullet,0x95bcc1e3fec575b2,seen 0x,derived,event log / derived
+message,SBroadcasterConnectEvent,0x96a49c1384f19aec,seen 0x,derived,event log / derived
+message,SNSLobbyAddEntrantRequestv4,0x97143e7edd127dad,seen 0x,derived,event log / derived
+message,R15NetDamageableHealthBroadcast,0x97bbbd245d467354,seen 67529x,confirmed-runtime,event log / derived
+message,SNSLobbyRemovingEntrant,0x9b347232448866f5,seen 0x,derived,event log / derived
+message,SNSLobbyPassOwnership,0x9b44f03f2d13d46e,seen 0x,derived,event log / derived
+message,SNSLobbySendClientLobbySettings,0x9b861bf04811a707,seen 0x,derived,event log / derived
+message,R15NetGameSpawnMagazine,0x9cd4195be16305e5,seen 202x,confirmed-runtime,event log / derived
+message,SBroadcasterIntroduceAckEvent,0x9d11fef7c05738a1,seen 0x,derived,event log / derived
+message,R15NetCaptureVolumeUpdate,0x9fd63bf21c96ef8e,seen 16902x,confirmed-runtime,event log / derived
+message,R15NetGameCancelFireGunMsg,0x9ff4df8105525589,seen 0x,derived,event log / derived
+message,R15NetReplicatedClientReady,0xa026b3042add4e14,seen 0x,derived,event log / derived
+message,R15NetSaveLoadoutRequest,0xa3749626d6d20ef7,seen 0x,derived,event log / derived
+message,R15NetCurrentLoadoutResponse,0xa52712ec66b2db48,seen 100x,confirmed-runtime,event log / derived
+message,R15NetPayloadRequestAutodriveChangeReliable,0xa9936ede72920da7,seen 0x,derived,event log / derived
+message,SBroadcasterEnableCompressionEvent_1,0xa998b8eb7cb69013,seen 0x,derived,event log / derived
+message,R15NetGameSynchronizeCreateMagazine,0xaa728fdd4683c11b,seen 0x,derived,event log / derived
+message,R15NetUserAssignTeamRequest,0xab60f5197bf1f96b,seen 0x,derived,event log / derived
+message,R15RequestDebugInputPlayback,0xacb4eac11508be1b,seen 0x,derived,event log / derived
+message,R15NetSetBits,0xb043bde1197c11f1,seen 4738x,confirmed-runtime,event log / derived
+message,,0xb23e3c1167ec7a79,seen 10x,unknown,event log / derived
+message,R15NetTierRewardMsg,0xb3acdcc23a081c92,seen 0x,derived,event log / derived
+message,,0xb3e2b4258ff860e4,seen 10x,unknown,event log / derived
+message,R15NetPayloadRequestSpoofedClaimChangeReliable,0xb5d773ce1f4be6cb,seen 0x,derived,event log / derived
+message,SNSLobbyAcceptPlayersSuccessv2,0xb902289e4b104e9d,seen 0x,derived,event log / derived
+message,R15NetReliablePostScoreUpdate,0xb9f8831ab6e068a9,seen 0x,derived,event log / derived
+message,SNSLobbyTerminateProcess,0xba10b67365716633,seen 0x,derived,event log / derived
+message,R15NetDamageablePlayerKilled,0xba9db3f79fa8a511,seen 213x,confirmed-runtime,event log / derived
+message,SNSLobbyEntrantAccepted,0xbd3149f1edbe5e2c,seen 0x,derived,event log / derived
+message,R15StartDebugInputRecording,0xc04af6bd7f0f523e,seen 0x,derived,event log / derived
+message,R15NetGameActivateHealBubbleMsg,0xc472a1be2ea5776e,seen 67x,confirmed-runtime,event log / derived
+message,R15NetAbilityCooldown,0xc4ad1c91b858ef08,seen 348x,confirmed-runtime,event log / derived
+message,R15NetIdsRequest,0xc4fe7b57caab27e2,seen 0x,derived,event log / derived
+message,R15NetServerFrameMsg,0xc57ec38913be8582,seen 43880x,confirmed-runtime,event log / derived
+message,SNSLobbySessionStarting,0xc5917e0631026bfd,seen 0x,derived,event log / derived
+message,R15NetFrisbeeServerGoaliePingWindowReliable,0xc5f625b6c1903b63,seen 0x,derived,event log / derived
+message,SNSLobbyJoinSetup,0xc5fe2584cbe959a3,seen 0x,derived,event log / derived
+message,R15NetCurrentLoadoutRequest,0xc66ca34bb55fdc28,seen 10x,confirmed-runtime,event log / derived
+message,R15NetPlayerStateMsg,0xc6bb60e8d9e9a3d3,seen 117602x,confirmed-runtime,event log / derived
+message,R15NetPropertyModifiersAdd,0xc7227611c153e9de,seen 0x,derived,event log / derived
+message,SNSLobbyVoiceEntry,0xc80f1459fd8151c1,seen 0x,derived,event log / derived
+message,SBroadcasterMailboxBatchEvent,0xc89ffb4b7ffe08d2,seen 0x,derived,event log / derived
+message,R15NetExplosionPlayerDamage,0xc9bf5b1dbb888def,seen 364x,confirmed-runtime,event log / derived
+message,SBroadcasterPingUpdate,0xca3953cd20e01d4b,seen 0x,derived,event log / derived
+message,R15NetSocketUnlink,0xca7ebf198d10a8a7,seen 0x,derived,event log / derived
+message,R15NetDamageablePlayerRespawnComplete,0xcad5776e4afc09d2,seen 0x,derived,event log / derived
+message,SNSLobbyDirectoryJson,0xcbd54e918ea98024,seen 0x,derived,event log / derived
+message,R15StunPlayerMsg,0xccd9ed2d3125ff67,seen 23x,confirmed-runtime,event log / derived
+message,SBroadcasterIntroduceFinEvent,0xcd143be72decf24c,seen 0x,derived,event log / derived
+message,R15NetDamageableBulletCollision,0xcf5e411193b929f3,seen 0x,derived,event log / derived
+message,SNSLobbyAcceptPlayersFailurev2,0xd063866e2c0c1b24,seen 0x,derived,event log / derived
+message,R15NetReplicatedDeltaAck,0xd0aead470b6648b8,seen 0x,derived,event log / derived
+message,R15NetPayloadUpdatedSpoofedClaimersReliable,0xd172a6bbb6077925,seen 0x,derived,event log / derived
+message,R15StartDebugInputPlayback,0xd22e545ca6894824,seen 0x,derived,event log / derived
+message,R15NetBotRPC,0xd29e69cbb5e9f53a,seen 0x,derived,event log / derived
+message,R15NetDamageablePlayerRespawn,0xd2b758303e284785,seen 213x,confirmed-runtime,event log / derived
+message,SNSLobbyHostConnected,0xd5303674562d19d4,seen 0x,derived,event log / derived
+message,R15NetUIReplJSONSettings,0xd69fb5820373ee18,seen 0x,derived,event log / derived
+message,R15NetTetherFoundTarget,0xd6bfbb958e7ba892,seen 0x,derived,event log / derived
+message,R15NetSaveLoadoutSuccess,0xdb64d31f58e19f74,seen 0x,derived,event log / derived
+message,R15NetBotDisableScenario,0xdc9c4af990c331b7,seen 0x,derived,event log / derived
+message,R15NetGameFireGun,0xe22470ae4641ee83,seen 11258x,confirmed-runtime,event log / derived
+message,,0xe24e16d850752b9a,seen 9x,unknown,event log / derived
+message,R15NetRequestUserApplyEntrant,0xe4c3e33e6d85a049,seen 0x,derived,event log / derived
+message,SBroadcasterMsgEncodingSupportEvent_1,0xe52d578b70982e1b,seen 0x,derived,event log / derived
+message,R15NetDamageableDealDamage,0xe669be764c8a1db6,seen 343x,confirmed-runtime,event log / derived
+message,raw_ping_request,0xe798deb3f9c73726,seen 0x,derived,event log / derived
+message,SBroadcasterDisconnectEvent,0xe7a1d8b183af1c18,seen 0x,derived,event log / derived
+message,R15NetUIIncSettingMsg,0xe7ece98b6a0ac2b6,seen 0x,derived,event log / derived
+message,R15NetPooledActorCreate,0xe82df95823db043b,seen 16x,confirmed-runtime,event log / derived
+message,R15NetPlayerPausedMsg,0xe9426cf2f6cfb73c,seen 0x,derived,event log / derived
+message,R15NetBalanceSettingsMassUpdate,0xe9a4b52cba8b27e7,seen 9x,confirmed-runtime,event log / derived
+message,,0xeb6218834b3fa648,seen 482x,unknown,event log / derived
+message,SNSLobbyLeft,0xecc2236c82c93e39,seen 0x,derived,event log / derived
+message,R15NetItemEquippedNotification,0xed0fba849badc7bf,seen 0x,derived,event log / derived
+message,SNSLobbyJoinAcceptedv2,0xf0ab1103c55afecd,seen 0x,derived,event log / derived
+message,R15NetTopAwardsMsg,0xf28582c141e30960,seen 5x,confirmed-runtime,event log / derived
+message,R15NetPooledActorDestroy,0xf477a3ea01bf0489,seen 16x,confirmed-runtime,event log / derived
+message,SNSLobbyJoinRejectedInternal,0xf595477365367c80,seen 0x,derived,event log / derived
+message,R15NetBalanceSettingsUpdate,0xf81ca8ddf9c39fec,seen 0x,derived,event log / derived
+message,R15NetUserPingEstMsg,0xf85fd7296f268b1b,seen 257793x,confirmed-runtime,event log / derived
+message,R15NetServerInfo,0xfa563ae00ebff2ba,seen 10x,confirmed-runtime,event log / derived
+message,SNSLobbyEntrantAdded,0xfa6da75ed5d8e436,seen 0x,derived,event log / derived
+message,SBroadcasterReliableBatchEvent,0xfafb84ef95b730c6,seen 0x,derived,event log / derived
+message,,0xfc250b496eddbfa7,seen 5x,unknown,event log / derived
+message,SNSLobbyOwnerState,0xfd06f0aae9f9113f,seen 0x,derived,event log / derived
+message,R15NetGameReplicatePullPinMsg,0xfe6f71222eb8826a,seen 0x,derived,event log / derived
+message,SNSLobbyRegistrationFailure,0xffb3879aa7acc65f,seen 0x,derived,event log / derived

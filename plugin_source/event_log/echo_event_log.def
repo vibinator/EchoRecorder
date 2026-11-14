@@ -1,0 +1,3 @@
+LIBRARY EchoEventLog
+EXPORTS
+    DetoursExportPlaceholder @1

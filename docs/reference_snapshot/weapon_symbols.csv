@@ -1,0 +1,22 @@
+symbol,name,status
+0x2fd69c8c5f615b9e,assault,combat_api-docs
+0x2fd5839e4d605298,blaster,combat_api-docs
+0x0f642a34f8d049ab,blaster_cone,echo-symbols (hash reproduces the 15 known)
+0xc8e8d0b1a894e7fe,det,combat_api-docs
+0x2fd09d9a5075538f,grenade,combat_api-docs
+0x41d2ca3c1d2d1213,magnum,echo-symbols (hash reproduces the 15 known)
+0xd5ebbf55f4b5fda1,r15_ord_arc,combat_api-docs
+0x5b370a0a8f236fe0,r15_ord_burst,combat_api-docs
+0xd5ebbf55f4b0eab6,r15_ord_det,combat_api-docs
+0xd5ebbf55f4b0e0b6,r15_ord_dot,combat_api-docs
+0x5b370a0c883e72f1,r15_ord_drone,combat_api-docs
+0xd5ebbf55f4b8e0a1,r15_ord_loc,combat_api-docs
+0xa2ca32a57a66308c,r15_ord_stun,combat_api-docs
+0xe32dc7c8d08948b5,rifle,echo-symbols (hash reproduces the 15 known)
+0x41d2d5321928020a,rocket,combat_api-docs
+0x110f59bd67eba78d,rocket_aoe,echo-symbols (hash reproduces the 15 known)
+0xe32dc7c9da8051a4,scout,combat_api-docs
+0x03827748e8bedae7,scout_aoe,echo-symbols (hash reproduces the 15 known)
+0x2fc487904a734284,shotgun,combat_api-docs
+0xc8e8d0b1a883efed,smg,echo-symbols (hash reproduces the 15 known)
+0xc8c33e4829670bbe,stun,combat_api-docs
