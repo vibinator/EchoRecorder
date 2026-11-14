@@ -12,7 +12,7 @@ The full description of the program is in [README.md](README.md).
 | `app\` | The recorder (`APICapture.py`, `APICaptureGUI.py`), the spectator camera (`camera_director.py`, `map_geometry.py`, `map_free.py`), the OBS/Twitch service (`combat_stream_service.py`), the build scripts, the tests |
 | `app\plugins\` | The three game plugin DLLs, already built: `EchoCombatSessionStats.dll`, `EchoEventLog.dll`, `SkipIntro.dll` |
 | `app\camera_project\` | What `export_camera_project.py` wraps around the camera to make the camera-only program |
-| `plugin_source\` | C++ source and build scripts for two of the DLLs |
+| `plugin_source\` | C++ source and build scripts for the three DLLs (where each came from: `combat_api_stats_dll\UPSTREAM.md`, `skip_intro\README.md`) |
 | `third_party\` | Detours (for the DLLs), the echo-symbols name tables, the map models the camera's wall data is built from |
 | `docs\` | Data formats, schemas, and the reference tables the build copies into the data folder |
 | `reverse_engineering\` | How the game addresses were found (needed again when the game updates) |
@@ -23,7 +23,7 @@ The full description of the program is in [README.md](README.md).
 - Your settings (`dist\APICapture.settings.json`): camera boxes, OBS password, Twitch key. Enter them again in the window.
 - Your recorded data in the data folder (`E:\ECRanked\Replays`, `matches`, `combat_stats`, `events`, `eventlogs`, `discoveries`). Back that up separately if you want to keep it.
 - The game itself.
-- **The source of `SkipIntro.dll`.** Only the built DLL exists (in `app\plugins\`). It works as is, but it can't be changed or rebuilt.
+- The original `logdir.h` that SkipIntro was written with. A stand-in is in `plugin_source\skip_intro\` (see its README).
 
 ## 1. Install the tools
 
@@ -82,8 +82,13 @@ The `echovr build` line reports on the game install: it says `could not read ...
 
 ## 6. Optional
 
-- **Tests:** `python app\camera_test.py --quick` (camera, about 1 minute; without `--quick` it also needs some saved replays in the data folder) and `python app\e2e_test.py --quick` (the whole recorder; it checks your real data too, so on an empty PC expect warnings for missing data).
-- **Rebuild the plugin DLLs:** needs Visual Studio 2022 Build Tools with the C++ workload. Run `plugin_source\build_event_log.bat` or `plugin_source\build_session_stats.bat`; each copies its DLL into `app\plugins\`. (`build_session_stats.bat` hasn't been run yet: there were no C++ tools on the PC it was written on.)
+- **Tests:** `python app\camera_test.py --quick` (camera, a few seconds; without `--quick` it also plays four saved replays from the data folder, about 3 minutes) and `python app\e2e_test.py --quick` (the whole recorder; it checks your real data too, so on an empty PC expect warnings for missing data).
+- **Rebuild the plugin DLLs.** You only need to if you change their source: the built DLLs are in `app\plugins\`. Install Visual Studio 2022 Build Tools with the C++ workload, then run:
+  - `plugin_source\build_event_log.bat` for `EchoEventLog.dll`
+  - `plugin_source\build_session_stats.bat` for `EchoCombatSessionStats.dll` (or build it the upstream way: `plugin_source\combat_api_stats_dll\UPSTREAM.md`)
+  - `plugin_source\build_skip_intro.bat` for `SkipIntro.dll`
+
+  Each copies its DLL into `app\plugins\`; then build the .exe again. The last two scripts haven't been run yet: there were no C++ tools on the PC they were written on.
 - **Rebuild the map data** (`map_geometry.py`, `map_free.py`): `python app\build_map_geometry.py` and `python app\build_map_free.py`. These need saved replays in `<data folder>\Replays`.
 - **The camera-only program:** `python app\export_camera_project.py` writes `EchoCombat-Spectator-Camera` beside this folder. Its own GitHub repo is `vibinator/EchoCombat-Spectator-Camera` (private).
 - **Updating a running recorder:** drop a new build next to it as `dist\APICaptureGUI.update.exe`. It installs itself between matches (see README, "Updating the running recorder").
