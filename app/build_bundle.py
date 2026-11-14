@@ -55,7 +55,7 @@ ASSETS = {  # name inside the bundle -> source file
     "map_geometry.py": os.path.join(HERE, "map_geometry.py"),          # wall grids (build_map_geometry.py)
     "map_free.py": os.path.join(HERE, "map_free.py"),                  # where players have been (build_map_free.py)
     "camera_director.py": os.path.join(HERE, "camera_director.py"),    # what the spectator games show
-    "combat_stream_service.py": os.path.join(PROJECT, os.pardir, "combat_stream_service.py"),  # run by the GUI, see APICapture.py
+    "combat_stream_service.py": os.path.join(HERE, "combat_stream_service.py"),  # run by the GUI, see APICapture.py
     "hash_lookup.json": REFDATA("hash_lookup.json"),  # echo-symbols (CC0): hash -> name
     "wwise_lookup.json": REFDATA("wwise_lookup.json"),
     "SYMBOLS-NOTICE.txt": REFDATA("NOTICE.txt"),

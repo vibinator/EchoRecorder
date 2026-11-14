@@ -33,7 +33,7 @@ reverse-engineering notes, Ghidra.
   (`App.fit`). Made bigger again, everything comes back. The columns of the two tables share the width the window
   has; none gets narrower than its heading.
 * **From source:** `python app\APICaptureGUI.py` (needs `pip install psutil requests`). `--start` begins recording at once.
-* `combat_stream_service.py` (OBS / Twitch) runs on a background thread for as long as the program is open, and its
+* `app\combat_stream_service.py` (OBS / Twitch) runs on a background thread for as long as the program is open, and its
   messages go to `APICapture.log`. With "Stream to OBS" ticked it stands by and the built-in streamer takes over. Add
   `"stream_service": false` to `APICapture.settings.json` to switch it off. Don't also start the script by hand.
 * Event logging of every spectator game is on by default (roughly 2 MB per minute per game; finished logs are gzipped

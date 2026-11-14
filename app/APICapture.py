@@ -3496,8 +3496,8 @@ _streamService = None          # (module, event loop, thread) once running
 
 def _load_stream_service():
     source = BUNDLED_STREAM_SERVICE
-    if source is None:  # running from source: <data root folder>\combat_stream_service.py, two levels above app\
-        with open(os.path.join(SCRIPT_DIR, os.pardir, os.pardir, STREAM_SERVICE_FILE), "rb") as f:
+    if source is None:  # running from source: app\combat_stream_service.py, beside this file
+        with open(os.path.join(SCRIPT_DIR, STREAM_SERVICE_FILE), "rb") as f:
             source = f.read()
     module = type(sys)("combat_stream_service")
     module.__file__ = os.path.join(SCRIPT_DIR, STREAM_SERVICE_FILE)  # it looks for the settings file next to itself

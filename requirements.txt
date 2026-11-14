@@ -1,0 +1,13 @@
+# Python 3.15 (64-bit) was used for these versions; the recorder itself runs on Python 3.9+.
+# Install with:  python -m pip install -r requirements.txt
+
+# Needed to run the recorder from source and to build the .exe
+psutil==7.2.2
+requests==2.34.2
+simpleobsws==1.4.3          # OBS / Twitch streaming (optional at run time; the build includes it)
+pyinstaller==6.22.3         # only to build dist\APICaptureGUI.exe
+pyinstaller-hooks-contrib==2026.10
+
+# Only to rebuild the map data (build_map_geometry.py, build_map_free.py) and for some tests
+numpy==2.5.4
+jsonschema==4.26.0
